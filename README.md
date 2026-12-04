@@ -15,5 +15,6 @@ Data live (OKX/Bybit/Hyperliquid/Binance, CoinGecko, alternative.me) di-fetch da
 ## Tab News
 - `news/sources.json` — daftar feed RSS + akun CT watchlist. Edit di sini buat nambah/hapus sumber.
 - `news/fetch_news.py` — dijalankan GitHub Action `.github/workflows/news.yml` tiap ±20 menit, hasilnya `news.json` di branch `news-data` (di-force-push, jadi history `main` ga numpuk).
+- Tiap berita dikasih koin (fokus BTC, ETH, SOL, HYPE, SPX6900, koin lain tetap ikut) + sentimen bull/bear dari kata kunci judul. Tab News nampilin kartu sentimen 24 jam per koin + "lagi rame".
 - Halaman baca `https://raw.githubusercontent.com/iLik7/BTC-Fundamental/news-data/news.json`.
 - Feed X langsung: dicoba lewat mirror Nitter (gratis, sering mati). X API resmi bayar per post.

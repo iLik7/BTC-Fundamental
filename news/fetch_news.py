@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Ambil RSS/Atom dari news/sources.json -> tulis news.json (dipakai tab News).
+"""Ambil RSS/Atom dari news/sources.json -> tulis news.json (dipakai tab News): item + koin + sentimen bull/bear.
 Stdlib saja. Jalan di GitHub Action tiap 20 menit; sumber yang gagal dicatat, tidak bikin crash."""
 import json, re, sys, html, time, pathlib, concurrent.futures as cf
 import urllib.request, urllib.error, xml.etree.ElementTree as ET
@@ -15,7 +15,41 @@ MAX_AGE_CT_H = 24 * 21  # tulisan CT/riset jarang update -> jendela 3 minggu
 PER_SOURCE = 40         # biar Google News ga nguasain feed
 NOW = time.time()
 
-BTC_RE = re.compile(r'\b(bitcoin|btc|sats?|satoshi|saylor|microstrategy|strategy inc|mstr|lightning network|halving|hashrate|miners?|mining|ibit|fbtc|spot etf|etf flows?|blackrock|fidelity|ordinals|taproot|segwit|mempool|bip-?\d+|el salvador|strategic reserve|bitcoin reserve)\b', re.I)
+CRYPTO_RE = re.compile(r'\b(bitcoin|btc|crypto|ethereum|eth|solana|hyperliquid|spx6900|stablecoin|blockchain|defi|altcoin|token|saylor|microstrategy|mstr|etf|halving|miners?|mining|lightning network|satoshi)\b', re.I)
+
+# Deteksi koin. Fokus: BTC, ETH, SOL, HYPE, SPX (= SPX6900, BUKAN S&P 500). Koin lain tetap dihitung.
+COINS = [
+    ('BTC',  r'bitcoin|\bbtc\b|\$btc|\bsats\b|satoshi|saylor|microstrategy|\bmstr\b|\bibit\b|halving|lightning network'),
+    ('ETH',  r'ethereum|\beth\b|\$eth|\bether\b|vitalik|buterin|\betha\b'),
+    ('SOL',  r'solana|\bsol\b|\$sol\b'),
+    ('HYPE', r'hyperliquid|\$hype\b|\bhype (token|price|coin)|\bhyperevm\b'),
+    ('SPX',  r'spx6900|spx 6900|\$spx\b'),
+    ('XRP',  r'\bxrp\b|ripple'), ('BNB', r'\bbnb\b|binance coin'), ('DOGE', r'dogecoin|\bdoge\b'),
+    ('ADA',  r'cardano|\bada\b'), ('TRX', r'\btron\b|\btrx\b'), ('LINK', r'chainlink|\blink token'),
+    ('AVAX', r'avalanche|\bavax\b'), ('SUI', r'\bsui\b'), ('TON', r'toncoin|\bton\b network|telegram open network|\$ton\b'),
+    ('PEPE', r'\bpepe\b'), ('SHIB', r'shiba inu|\bshib\b'), ('LTC', r'litecoin|\bltc\b'),
+    ('DOT',  r'polkadot|\bdot\b token'), ('NEAR', r'\bnear protocol|\$near\b'), ('APT', r'aptos'),
+    ('ARB',  r'arbitrum|\barb\b'), ('OP', r'optimism'), ('TAO', r'bittensor|\btao\b'),
+    ('ENA',  r'ethena|\bena\b|\busde\b'), ('ONDO', r'\bondo\b'), ('WIF', r'dogwifhat|\bwif\b'),
+    ('BONK', r'\bbonk\b'), ('TRUMP', r'\$trump|trump (meme ?)?coin|official trump'), ('XLM', r'stellar|\bxlm\b'),
+    ('HBAR', r'hedera|\bhbar\b'), ('BCH', r'bitcoin cash|\bbch\b'), ('UNI', r'uniswap|\buni\b token'),
+    ('AAVE', r'\baave\b'), ('XMR', r'monero|\bxmr\b'), ('ZEC', r'zcash|\bzec\b'), ('JUP', r'jupiter exchange|\bjup\b'),
+    ('PENGU', r'pudgy|\bpengu\b'), ('FARTCOIN', r'fartcoin'), ('VIRTUAL', r'virtuals protocol'), ('PUMP', r'pump\.fun|\$pump\b'),
+    ('USDT', r'tether|\busdt\b'), ('USDC', r'\busdc\b|circle internet'), ('WLD', r'worldcoin|\bwld\b'), ('KAS', r'kaspa'),
+]
+COINS = [(c, re.compile(p, re.I)) for c, p in COINS]
+
+# Sentimen otomatis (kata kunci di judul + ringkasan). Kasar, tapi transparan.
+BULL = re.compile(r'\b(surg\w*|soar\w*|rall(y|ies|ied)|jump\w*|gain\w*|ris(e|es|ing)|climb\w*|record high|all-time high|new high|\bath\b|break(s|ing)? out|breakout|inflows?|approv\w*|adopt\w*|accumulat\w*|buys?|bought|bullish|rebound\w*|recover\w*|upgrade\w*|launch\w*|partner\w*|outperform\w*|pump\w*|green|higher|beats?|reclaim\w*|spik\w*|boost\w*|wins?|integrat\w*|listing|lists|strategic reserve|uptrend|squeeze)\b', re.I)
+BEAR = re.compile(r'\b(fall\w*|fell|drop\w*|plung\w*|crash\w*|slump\w*|tumbl\w*|sink\w*|sank|declin\w*|dump\w*|outflows?|sell-?off|liquidat\w*|hack\w*|exploit\w*|stolen|drain\w*|lawsuit|sues?|sued|bans?|banned|reject\w*|delay\w*|bearish|fears?|warn\w*|collaps\w*|fraud|probe|investigat\w*|lower|loss(es)?|weak\w*|scare|worr\w*|concern\w*|slid(e|es)?|bleed\w*|capitulat\w*|downtrend|risk-off|rug|scam|delist\w*|halt\w*|lows?|bottom\w*)\b', re.I)
+
+def coins_of(txt):
+    return [c for c, rx in COINS if rx.search(txt)][:6]
+
+def sentiment(txt):
+    b, r = len(BULL.findall(txt)), len(BEAR.findall(txt))
+    return 1 if b > r else -1 if r > b else 0
+
 TAGS = [
     ('ETF',      r'\betfs?\b|ibit|fbtc|gbtc|blackrock|fidelity|inflows?|outflows?|balchunas|seyffart'),
     ('Macro',    r'\bfed\b|fomc|powell|rate (cut|hike)|inflation|\bcpi\b|\bpce\b|treasur|yields?|dollar|\bdxy\b|liquidity|recession|tariff|jobs report|payrolls'),
@@ -93,16 +127,16 @@ def fetch_feed(f):
         summ = strip(d.get('summary', ''), 260)
         when = ts(d.get('date')) or NOW
         if NOW - when > (MAX_AGE_CT_H if f['kind'] == 'ct' else MAX_AGE_H) * 3600: continue
-        if not f.get('btc_only') and not BTC_RE.search(title + ' ' + summ): continue
+        if f.get('filter') and not CRYPTO_RE.search(title + ' ' + summ): continue
         src = f['name']
-        if f['name'] == 'Google News':  # judul "Headline - Publisher"
+        if f.get('gn'):  # judul "Headline - Publisher"
             m = re.match(r'(.*) - ([^-]+)$', title)
             if m: title, src = m.group(1).strip(), (d.get('src2') or m.group(2)).strip() + ' (GN)'
             summ = ''
         res.append({'t': title, 'u': d['link'], 's': src, 'k': f['kind'], 'ts': int(when),
                     'x': summ, 'by': f.get('who') or strip(d.get('author', ''))[:40]})
     res.sort(key=lambda i: -i['ts'])
-    return f, res[:PER_SOURCE], None, time.time() - t0
+    return f, res[:f.get('cap', PER_SOURCE)], None, time.time() - t0
 
 def fetch_nitter():
     """Coba mirror X (Nitter). Kebanyakan instance mati/blokir RSS -> wajar kalau 0."""
@@ -155,6 +189,8 @@ def main():
     for i, it in enumerate(uniq):
         txt = it['t'] + ' ' + it['x']
         it['tg'] = [t for t, rx in TAGS if rx.search(txt)][:3]
+        it['c'] = coins_of(txt)
+        it['se'] = sentiment(it['t']) or sentiment(txt)  # judul dulu, ringkasan buat tie-break
         if it['k'] in ('news',):
             srcs = {uniq[j]['s'] for j in range(len(uniq)) if j != i and uniq[j]['k'] == 'news' and toks[i] and toks[j]
                     and len(toks[i] & toks[j]) / len(toks[i] | toks[j]) >= 0.34}
@@ -162,9 +198,9 @@ def main():
             it['h'] = len(srcs)
         else:
             it['h'] = 0
-    uniq = uniq[:400]
+    uniq = uniq[:600]
     data = {'updated': int(NOW), 'items': uniq, 'sources': sources,
-            'ct': CFG.get('ct_accounts', [])}
+            'ct': CFG.get('ct_accounts', []), 'focus': CFG.get('focus', [])}
     OUT.write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')))
     ok = sum(s['ok'] for s in sources)
     print(f'{len(uniq)} item, {ok}/{len(sources)} sumber ok')
