@@ -134,7 +134,7 @@ function side(){
   $('#ct').innerHTML=Object.keys(g).map(k=>`<div class="grp">${esc(k)}</div>`+g[k].map(a=>
     `<div class="acc"><a href="https://x.com/${encodeURIComponent(a.h)}" target="_blank" rel="noopener noreferrer">${esc(a.n)}</a><span>@${esc(a.h)}</span></div>`).join('')).join('');
   const S=D.sources||[], ok=S.filter(s=>s.ok).length;
-  $('#srcnote').textContent=`${ok}/${S.length} sumber aktif · ${D.items.length} item (72 jam terakhir)`;
+  $('#srcnote').textContent=`${ok}/${S.length} sumber aktif · ${D.items.length} item (berita 72 jam, CT 3 minggu)`;
   $('#srcs').innerHTML=S.map(s=>`<div class="st" title="${esc(s.err||'')}"><span>${esc(s.name)}</span><i class="${s.ok?'ok':'no'}">${s.ok?s.n:'✕'}</i></div>`).join('');
 }
 function stamp(){

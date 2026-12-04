@@ -2,7 +2,7 @@
 """Ambil RSS/Atom dari news/sources.json -> tulis news.json (dipakai tab News).
 Stdlib saja. Jalan di GitHub Action tiap 20 menit; sumber yang gagal dicatat, tidak bikin crash."""
 import json, re, sys, html, time, pathlib, concurrent.futures as cf
-import urllib.request, xml.etree.ElementTree as ET
+import urllib.request, urllib.error, xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 from datetime import datetime, timezone
 
@@ -10,7 +10,9 @@ R = pathlib.Path(__file__).parent
 CFG = json.loads((R / 'sources.json').read_text())
 OUT = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else 'news.json')
 UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36 BTCHubNews/1.0'
-MAX_AGE_H = 72
+MAX_AGE_H = 72          # berita
+MAX_AGE_CT_H = 24 * 21  # tulisan CT/riset jarang update -> jendela 3 minggu
+PER_SOURCE = 40         # biar Google News ga nguasain feed
 NOW = time.time()
 
 BTC_RE = re.compile(r'\b(bitcoin|btc|sats?|satoshi|saylor|microstrategy|strategy inc|mstr|lightning network|halving|hashrate|miners?|mining|ibit|fbtc|spot etf|etf flows?|blackrock|fidelity|ordinals|taproot|segwit|mempool|bip-?\d+|el salvador|strategic reserve|bitcoin reserve)\b', re.I)
@@ -27,10 +29,15 @@ TAGS = [
 TAGS = [(t, re.compile(p, re.I)) for t, p in TAGS]
 STOP = set('the a an of to in on for and or is are as at by with from its it this that be has have was will after over amid into new says say us bitcoin btc crypto'.split())
 
-def get(url, timeout=20):
+def get(url, timeout=20, tries=2):
     req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept': 'application/rss+xml, application/atom+xml, application/xml, text/xml, */*'})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read()
+    for n in range(tries):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            if e.code in (429, 502, 503) and n + 1 < tries: time.sleep(6); continue
+            raise
 
 def strip(s, n=None):
     s = html.unescape(re.sub(r'<[^>]+>', ' ', s or ''))
@@ -85,7 +92,7 @@ def fetch_feed(f):
         title = strip(d['title'])
         summ = strip(d.get('summary', ''), 260)
         when = ts(d.get('date')) or NOW
-        if NOW - when > MAX_AGE_H * 3600: continue
+        if NOW - when > (MAX_AGE_CT_H if f['kind'] == 'ct' else MAX_AGE_H) * 3600: continue
         if not f.get('btc_only') and not BTC_RE.search(title + ' ' + summ): continue
         src = f['name']
         if f['name'] == 'Google News':  # judul "Headline - Publisher"
@@ -94,7 +101,8 @@ def fetch_feed(f):
             summ = ''
         res.append({'t': title, 'u': d['link'], 's': src, 'k': f['kind'], 'ts': int(when),
                     'x': summ, 'by': f.get('who') or strip(d.get('author', ''))[:40]})
-    return f, res, None, time.time() - t0
+    res.sort(key=lambda i: -i['ts'])
+    return f, res[:PER_SOURCE], None, time.time() - t0
 
 def fetch_nitter():
     """Coba mirror X (Nitter). Kebanyakan instance mati/blokir RSS -> wajar kalau 0."""
