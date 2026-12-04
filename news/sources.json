@@ -118,11 +118,11 @@
   {
    "name": "GN SPX6900",
    "kind": "news",
-   "url": "https://news.google.com/rss/search?q=%22SPX6900%22+when:7d&hl=en-US&gl=US&ceid=US:en",
+   "url": "https://news.google.com/rss/search?q=%22SPX6900%22+OR+%22Murad+Mahmudov%22+when:7d&hl=en-US&gl=US&ceid=US:en",
    "filter": false,
    "gn": true,
    "cap": 25,
-   "must": "spx ?6900",
+   "must": "spx ?6900|murad",
    "maxh": 168
   },
   {
@@ -192,6 +192,21 @@
   "https://nitter.space"
  ],
  "ct_accounts": [
+  {
+   "h": "MustStopMurad",
+   "n": "Murad",
+   "g": "SPX6900"
+  },
+  {
+   "h": "spx6900",
+   "n": "SPX6900 (resmi)",
+   "g": "SPX6900"
+  },
+  {
+   "h": "Apostle_spx6900",
+   "n": "Apostle SPX6900",
+   "g": "SPX6900"
+  },
   {
    "h": "saylor",
    "n": "Michael Saylor",

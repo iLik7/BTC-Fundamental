@@ -23,7 +23,7 @@ COINS = [
     ('ETH',  r'ethereum|\beth\b|\$eth|\bether\b|vitalik|buterin|\betha\b'),
     ('SOL',  r'solana|\bsol\b|\$sol\b'),
     ('HYPE', r'hyperliquid|\$hype\b|\bhype (token|price|coin)|\bhyperevm\b'),
-    ('SPX',  r'spx6900|spx 6900|\$spx\b'),
+    ('SPX',  r'spx6900|spx 6900|\$spx\b|murad mahmudov|mustopmurad|muststopmurad'),
     ('XRP',  r'\bxrp\b|ripple'), ('BNB', r'\bbnb\b|binance coin'), ('DOGE', r'dogecoin|\bdoge\b'),
     ('ADA',  r'cardano|\bada\b'), ('TRX', r'\btron\b|\btrx\b'), ('LINK', r'chainlink|\blink token'),
     ('AVAX', r'avalanche|\bavax\b'), ('SUI', r'\bsui\b'), ('TON', r'toncoin|\bton\b network|telegram open network|\$ton\b'),
