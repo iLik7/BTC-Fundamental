@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BTC News</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fafaf8;--card:#fff;--line:#e0ddd8;--line2:#eeecea;--ink:#1a1714;--mute:#6b6560;--faint:#a8a29c;--gold:#b8860b;--gold2:#d4a017;--red:#8b2020;--green:#1a6b47;--blue:#1a3a6b;--purple:#4a3070;--brown:#7a5000}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:'DM Mono',monospace;font-size:13px;line-height:1.5}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:18px 16px 40px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}.side{order:2}}
+h1{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:30px;letter-spacing:.01em}
+h1 em{color:var(--gold);font-style:italic}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.meta{font-size:11px;color:var(--mute);display:flex;gap:10px;align-items:center}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block;animation:p 2s infinite}
+.dot.stale{background:var(--red);animation:none}
+@keyframes p{50%{opacity:.35}}
+button{font-family:inherit;font-size:11px;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--mute);padding:5px 10px;border-radius:3px}
+button:hover{color:var(--gold);border-color:var(--gold2)}
+.bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.f{letter-spacing:.04em}
+.f.on{color:var(--ink);border-color:var(--ink);background:#fff;box-shadow:inset 0 -2px 0 var(--gold)}
+.chips{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px}
+.chip{font-size:10px;padding:3px 8px;border-radius:20px}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+input[type=search]{font-family:inherit;font-size:12px;border:1px solid var(--line);background:#fff;padding:6px 10px;border-radius:3px;min-width:200px;flex:1;max-width:320px;color:var(--ink)}
+input[type=search]:focus{outline:none;border-color:var(--gold2)}
+.list{background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.it{display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;padding:11px 14px;border-bottom:1px solid var(--line2)}
+.it:last-child{border-bottom:0}
+.it:hover{background:#fdfcf9}
+.tm{font-size:11px;color:var(--faint);padding-top:2px;white-space:nowrap}
+.tm b{display:block;font-weight:400;color:var(--mute)}
+.ttl{font-size:13.5px;color:var(--ink);font-weight:500;word-wrap:break-word}
+.ttl:hover{color:var(--gold)}
+.it.new .ttl::before{content:'● ';color:var(--gold2);font-size:9px;vertical-align:2px}
+.sum{font-size:11.5px;color:var(--mute);margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:5px;font-size:10.5px;color:var(--faint)}
+.src{color:var(--mute)}
+.k{padding:0 6px;border-radius:2px;font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;border:1px solid}
+.k-news{color:var(--blue);border-color:#c9d3e3}.k-ct{color:var(--purple);border-color:#d8cfe6}.k-x{color:var(--ink);border-color:#bbb}.k-reddit{color:#b5480f;border-color:#efcdb8}
+.tg{color:var(--brown);background:#f7f1e3;padding:0 6px;border-radius:2px;font-size:10px}
+.hot{color:var(--red);font-weight:500}
+.empty{padding:40px 16px;text-align:center;color:var(--mute);font-size:12px}
+.more{display:block;width:100%;margin-top:10px;padding:9px}
+.side>section{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px;margin-bottom:14px}
+.side h2{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:20px;margin-bottom:2px}
+.side p.note{font-size:10.5px;color:var(--mute);margin-bottom:10px}
+.grp{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin:10px 0 4px}
+.acc{display:flex;justify-content:space-between;gap:8px;padding:3px 0;font-size:11.5px;border-bottom:1px dashed var(--line2)}
+.acc a:hover{color:var(--gold)}
+.acc span{color:var(--faint);font-size:10.5px}
+.st{display:flex;justify-content:space-between;font-size:10.5px;padding:2px 0;color:var(--mute)}
+.st i{font-style:normal}.st .ok{color:var(--green)}.st .no{color:var(--red)}
+.foot{font-size:10px;color:var(--faint);margin-top:12px}
+</style></head><body>
+<div class="wrap">
+<main>
+  <div class="head">
+    <h1>BTC <em>News</em></h1>
+    <div class="meta"><span class="dot" id="dot"></span><span id="upd">memuat…</span><button id="rf" title="Muat ulang">↻ refresh</button></div>
+  </div>
+  <div class="bar" id="kinds">
+    <button class="f on" data-k="all">Semua</button>
+    <button class="f" data-k="hot">🔥 Hot</button>
+    <button class="f" data-k="news">Berita</button>
+    <button class="f" data-k="ct">CT &amp; Riset</button>
+    <button class="f" data-k="x">X</button>
+    <button class="f" data-k="reddit">Reddit</button>
+    <input type="search" id="q" placeholder="cari: etf, saylor, fed…">
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="list" id="list"><div class="empty">memuat berita…</div></div>
+  <button class="more" id="more" style="display:none">tampilkan lebih banyak</button>
+  <div class="foot">Diperbarui otomatis tiap ±20 menit dari RSS (GitHub Action). Klik judul buat buka sumber aslinya. Bukan saran finansial.</div>
+</main>
+<aside class="side">
+  <section>
+    <h2>CT Watchlist</h2>
+    <p class="note">Akun BTC OG yang kredibel. Klik buat buka profilnya di X.</p>
+    <div id="ct"></div>
+  </section>
+  <section>
+    <h2>Sumber</h2>
+    <p class="note" id="srcnote"></p>
+    <div id="srcs"></div>
+  </section>
+</aside>
+</div>
+<script>
+const URL_DATA='https://raw.githubusercontent.com/iLik7/BTC-Fundamental/news-data/news.json';
+const KIND={news:'berita',ct:'ct/riset',x:'x',reddit:'reddit'};
+const TAGS=['ETF','Macro','Treasury','On-chain','Regulasi','Mining','Dev','Harga'];
+let D=null, kind='all', tags=new Set(), q='', limit=60, lastSeen=0;
+try{lastSeen=+localStorage.getItem('btcnews_seen')||0}catch(e){}
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>/^https?:\/\//i.test(u||'')?u:'#';
+function ago(t){const s=Date.now()/1000-t;if(s<60)return'baru';if(s<3600)return Math.floor(s/60)+'m';if(s<86400)return Math.floor(s/3600)+'j';return Math.floor(s/86400)+'h'}
+function clock(t){const d=new Date(t*1000);return d.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})}
+
+$('#chips').innerHTML=TAGS.map(t=>`<button class="chip" data-t="${t}">${t}</button>`).join('');
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const t=b.dataset.t;tags.has(t)?tags.delete(t):tags.add(t);b.classList.toggle('on');limit=60;render()});
+$('#kinds').addEventListener('click',e=>{const b=e.target.closest('.f');if(!b)return;kind=b.dataset.k;document.querySelectorAll('.f').forEach(x=>x.classList.toggle('on',x===b));limit=60;render()});
+$('#q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();limit=60;render()});
+$('#more').onclick=()=>{limit+=60;render()};
+$('#rf').onclick=()=>load(true);
+
+function filtered(){
+  let a=D.items;
+  if(kind==='hot')a=a.filter(i=>i.h>=1).sort((x,y)=>(y.h-x.h)||(y.ts-x.ts));
+  else if(kind!=='all')a=a.filter(i=>i.k===kind);
+  if(tags.size)a=a.filter(i=>(i.tg||[]).some(t=>tags.has(t)));
+  if(q)a=a.filter(i=>(i.t+' '+i.x+' '+i.s+' '+(i.by||'')).toLowerCase().includes(q));
+  return a;
+}
+function render(){
+  if(!D)return;
+  const a=filtered(), L=$('#list');
+  if(!a.length){L.innerHTML=`<div class="empty">${D.items.length?'Ga ada berita yang cocok sama filter ini.':'Belum ada data. Feed pertama muncul setelah GitHub Action jalan.'}</div>`;$('#more').style.display='none';return}
+  L.innerHTML=a.slice(0,limit).map(i=>`<div class="it${i.ts>lastSeen&&lastSeen?' new':''}">
+    <div class="tm"><b>${ago(i.ts)}</b>${clock(i.ts)}</div>
+    <div><a class="ttl" href="${esc(safeUrl(i.u))}" target="_blank" rel="noopener noreferrer">${esc(i.t)}</a>
+    ${i.x?`<div class="sum">${esc(i.x)}</div>`:''}
+    <div class="row"><span class="k k-${esc(i.k)}">${esc(KIND[i.k]||i.k)}</span><span class="src">${esc(i.s)}</span>${i.by&&i.by!==i.s?`<span>· ${esc(i.by)}</span>`:''}
+    ${(i.tg||[]).map(t=>`<span class="tg">${esc(t)}</span>`).join('')}
+    ${i.h?`<span class="hot">🔥 +${i.h} sumber</span>`:''}</div></div></div>`).join('');
+  $('#more').style.display=a.length>limit?'block':'none';
+}
+function side(){
+  const g={};(D.ct||[]).forEach(a=>{(g[a.g]=g[a.g]||[]).push(a)});
+  $('#ct').innerHTML=Object.keys(g).map(k=>`<div class="grp">${esc(k)}</div>`+g[k].map(a=>
+    `<div class="acc"><a href="https://x.com/${encodeURIComponent(a.h)}" target="_blank" rel="noopener noreferrer">${esc(a.n)}</a><span>@${esc(a.h)}</span></div>`).join('')).join('');
+  const S=D.sources||[], ok=S.filter(s=>s.ok).length;
+  $('#srcnote').textContent=`${ok}/${S.length} sumber aktif · ${D.items.length} item (72 jam terakhir)`;
+  $('#srcs').innerHTML=S.map(s=>`<div class="st" title="${esc(s.err||'')}"><span>${esc(s.name)}</span><i class="${s.ok?'ok':'no'}">${s.ok?s.n:'✕'}</i></div>`).join('');
+}
+function stamp(){
+  if(!D)return;const age=(Date.now()/1000-D.updated)/60;
+  $('#upd').textContent='update '+(age<1?'barusan':Math.round(age)+' menit lalu');
+  $('#dot').classList.toggle('stale',age>90);
+}
+async function load(force){
+  try{
+    const r=await fetch(URL_DATA+'?t='+Math.floor(Date.now()/(force?1000:60000)),{cache:'no-store'});
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    D=await r.json();
+    render();side();stamp();
+  }catch(e){
+    if(!D)$('#list').innerHTML=`<div class="empty">Gagal ambil data berita (${esc(e.message)}).<br>Kalau baru dipasang, tunggu GitHub Action "News feed" jalan dulu.</div>`;
+    $('#dot').classList.add('stale');
+  }
+}
+load();
+setInterval(load,5*60*1000);setInterval(stamp,30*1000);
+addEventListener('beforeunload',()=>{try{localStorage.setItem('btcnews_seen',Math.floor(Date.now()/1000))}catch(e){}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){try{localStorage.setItem('btcnews_seen',Math.floor(Date.now()/1000))}catch(e){}}});
+</script></body></html>
