@@ -1,5 +1,5 @@
 {
- "_note": "Daftar sumber tab News. Action jalan tiap 20 menit. btc_only=true -> semua item masuk; false -> disaring kata kunci BTC. kind: news | ct | reddit.",
+ "_note": "Daftar sumber tab News. Action jalan tiap 20 menit. btc_only=true -> semua item masuk; false -> disaring kata kunci BTC. kind: news | ct.",
  "feeds": [
   {
    "name": "CoinDesk",
@@ -104,44 +104,11 @@
    "who": "@CryptoHayes"
   },
   {
-   "name": "Unchained Research",
-   "kind": "ct",
-   "url": "https://www.unchained.com/blog/rss.xml",
-   "btc_only": true,
-   "who": "@parkeralewis"
-  },
-  {
    "name": "Stephan Livera",
    "kind": "ct",
    "url": "https://stephanlivera.com/feed/",
    "btc_only": true,
    "who": "@stephanlivera"
-  },
-  {
-   "name": "What Bitcoin Did",
-   "kind": "ct",
-   "url": "https://www.whatbitcoindid.com/podcast?format=rss",
-   "btc_only": true,
-   "who": "@WhatBitcoinDid"
-  },
-  {
-   "name": "Glassnode Insights",
-   "kind": "ct",
-   "url": "https://insights.glassnode.com/rss",
-   "btc_only": false,
-   "who": "@glassnode"
-  },
-  {
-   "name": "r/Bitcoin (top)",
-   "kind": "reddit",
-   "url": "https://old.reddit.com/r/Bitcoin/top/.rss?t=day",
-   "btc_only": true
-  },
-  {
-   "name": "r/Bitcoin (alt)",
-   "kind": "reddit",
-   "url": "https://www.reddit.com/r/Bitcoin/top.rss?t=day",
-   "btc_only": true
   }
  ],
  "nitter_instances": [
