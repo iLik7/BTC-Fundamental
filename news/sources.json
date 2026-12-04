@@ -1,5 +1,5 @@
 {
- "_note": "Sumber tab News (semua crypto, fokus BTC/ETH/SOL/HYPE/SPX6900). Action jalan tiap 20 menit. filter=true -> cuma item yang nyebut crypto. gn=true -> feed Google News (judul 'Headline - Publisher'). cap = maks item per feed. kind: news | ct.",
+ "_note": "Sumber tab News (semua crypto, fokus BTC/ETH/SOL/HYPE/SPX6900). Action jalan tiap 20 menit. filter=true -> cuma item yang nyebut crypto. gn=true -> feed Google News (judul 'Headline - Publisher'). cap = maks item per feed. kind: news | ct. must = regex wajib cocok di judul/ringkasan (buang hasil Google News yang nyasar).",
  "feeds": [
   {
    "name": "CoinDesk",
@@ -85,7 +85,8 @@
    "url": "https://news.google.com/rss/search?q=bitcoin+when:1d&hl=en-US&gl=US&ceid=US:en",
    "filter": false,
    "gn": true,
-   "cap": 25
+   "cap": 25,
+   "must": "bitcoin|btc"
   },
   {
    "name": "GN Ethereum",
@@ -93,7 +94,8 @@
    "url": "https://news.google.com/rss/search?q=ethereum+when:1d&hl=en-US&gl=US&ceid=US:en",
    "filter": false,
    "gn": true,
-   "cap": 25
+   "cap": 25,
+   "must": "ethereum|\\beth\\b|ether"
   },
   {
    "name": "GN Solana",
@@ -101,23 +103,27 @@
    "url": "https://news.google.com/rss/search?q=solana+crypto+when:1d&hl=en-US&gl=US&ceid=US:en",
    "filter": false,
    "gn": true,
-   "cap": 25
+   "cap": 25,
+   "must": "solana|\\bsol\\b"
   },
   {
    "name": "GN Hyperliquid",
    "kind": "news",
-   "url": "https://news.google.com/rss/search?q=hyperliquid+when:1d&hl=en-US&gl=US&ceid=US:en",
+   "url": "https://news.google.com/rss/search?q=hyperliquid+when:2d&hl=en-US&gl=US&ceid=US:en",
    "filter": false,
    "gn": true,
-   "cap": 25
+   "cap": 25,
+   "must": "hyperliquid|\\bhype\\b"
   },
   {
    "name": "GN SPX6900",
    "kind": "news",
-   "url": "https://news.google.com/rss/search?q=SPX6900+when:1d&hl=en-US&gl=US&ceid=US:en",
+   "url": "https://news.google.com/rss/search?q=%22SPX6900%22+when:7d&hl=en-US&gl=US&ceid=US:en",
    "filter": false,
    "gn": true,
-   "cap": 25
+   "cap": 25,
+   "must": "spx ?6900",
+   "maxh": 168
   },
   {
    "name": "GN Crypto",

@@ -10,7 +10,7 @@ R = pathlib.Path(__file__).parent
 CFG = json.loads((R / 'sources.json').read_text())
 OUT = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else 'news.json')
 UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36 BTCHubNews/1.0'
-MAX_AGE_H = 72          # berita
+MAX_AGE_H = 72          # berita (feed 'maxh' bisa override, mis. SPX6900 yang jarang diberitain)
 MAX_AGE_CT_H = 24 * 21  # tulisan CT/riset jarang update -> jendela 3 minggu
 PER_SOURCE = 40         # biar Google News ga nguasain feed
 NOW = time.time()
@@ -41,7 +41,7 @@ COINS = [(c, re.compile(p, re.I)) for c, p in COINS]
 
 # Sentimen otomatis (kata kunci di judul + ringkasan). Kasar, tapi transparan.
 BULL = re.compile(r'\b(surg\w*|soar\w*|rall(y|ies|ied)|jump\w*|gain\w*|ris(e|es|ing)|climb\w*|record high|all-time high|new high|\bath\b|break(s|ing)? out|breakout|inflows?|approv\w*|adopt\w*|accumulat\w*|buys?|bought|bullish|rebound\w*|recover\w*|upgrade\w*|launch\w*|partner\w*|outperform\w*|pump\w*|green|higher|beats?|reclaim\w*|spik\w*|boost\w*|wins?|integrat\w*|listing|lists|strategic reserve|uptrend|squeeze)\b', re.I)
-BEAR = re.compile(r'\b(fall\w*|fell|drop\w*|plung\w*|crash\w*|slump\w*|tumbl\w*|sink\w*|sank|declin\w*|dump\w*|outflows?|sell-?off|liquidat\w*|hack\w*|exploit\w*|stolen|drain\w*|lawsuit|sues?|sued|bans?|banned|reject\w*|delay\w*|bearish|fears?|warn\w*|collaps\w*|fraud|probe|investigat\w*|lower|loss(es)?|weak\w*|scare|worr\w*|concern\w*|slid(e|es)?|bleed\w*|capitulat\w*|downtrend|risk-off|rug|scam|delist\w*|halt\w*|lows?|bottom\w*)\b', re.I)
+BEAR = re.compile(r'\b(fall\w*|fell|drop\w*|plung\w*|crash\w*|slump\w*|tumbl\w*|sink\w*|sank|slip\w*|slid\w*|declin\w*|dump\w*|outflows?|sell-?off|liquidat\w*|hack\w*|exploit\w*|stolen|drain\w*|lawsuit|sues?|sued|bans?|banned|reject\w*|delay\w*|bearish|fears?|warn\w*|collaps\w*|fraud|probe|investigat\w*|lower|loss(es)?|weak\w*|scare|worr\w*|concern\w*|slid(e|es)?|bleed\w*|capitulat\w*|downtrend|risk-off|rug|scam|delist\w*|halt\w*|lows?|bottom\w*)\b', re.I)
 
 def coins_of(txt):
     return [c for c, rx in COINS if rx.search(txt)][:6]
@@ -126,8 +126,9 @@ def fetch_feed(f):
         title = strip(d['title'])
         summ = strip(d.get('summary', ''), 260)
         when = ts(d.get('date')) or NOW
-        if NOW - when > (MAX_AGE_CT_H if f['kind'] == 'ct' else MAX_AGE_H) * 3600: continue
+        if NOW - when > f.get('maxh', MAX_AGE_CT_H if f['kind'] == 'ct' else MAX_AGE_H) * 3600: continue
         if f.get('filter') and not CRYPTO_RE.search(title + ' ' + summ): continue
+        if f.get('must') and not re.search(f['must'], title + ' ' + summ, re.I): continue
         src = f['name']
         if f.get('gn'):  # judul "Headline - Publisher"
             m = re.match(r'(.*) - ([^-]+)$', title)
