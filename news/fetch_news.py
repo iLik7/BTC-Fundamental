@@ -43,6 +43,9 @@ COINS = [(c, re.compile(p, re.I)) for c, p in COINS]
 BULL = re.compile(r'\b(surg\w*|soar\w*|rall(y|ies|ied)|jump\w*|gain\w*|ris(e|es|ing)|climb\w*|record high|all-time high|new high|\bath\b|break(s|ing)? out|breakout|inflows?|approv\w*|adopt\w*|accumulat\w*|buys?|bought|bullish|rebound\w*|recover\w*|upgrade\w*|launch\w*|partner\w*|outperform\w*|pump\w*|green|higher|beats?|reclaim\w*|spik\w*|boost\w*|wins?|integrat\w*|listing|lists|strategic reserve|uptrend|squeeze)\b', re.I)
 BEAR = re.compile(r'\b(fall\w*|fell|drop\w*|plung\w*|crash\w*|slump\w*|tumbl\w*|sink\w*|sank|slip\w*|slid\w*|declin\w*|dump\w*|outflows?|sell-?off|liquidat\w*|hack\w*|exploit\w*|stolen|drain\w*|lawsuit|sues?|sued|bans?|banned|reject\w*|delay\w*|bearish|fears?|warn\w*|collaps\w*|fraud|probe|investigat\w*|lower|loss(es)?|weak\w*|scare|worr\w*|concern\w*|slid(e|es)?|bleed\w*|capitulat\w*|downtrend|risk-off|rug|scam|delist\w*|halt\w*|lows?|bottom\w*)\b', re.I)
 
+JUNK_SRC = re.compile(r'^(bybit|binance|coinmarketcap|coingecko|kraken|okx|coinbase|crypto\.com|kucoin|gate\.io|mexc|bitget|htx|coinstats|coincodex|investing\.com|tradingview|livecoinwatch|cryptorank)\b', re.I)
+JUNK_T = re.compile(r'^convert \d|price today|live price|price chart|to usd\b.*converter|price prediction 20\d\d', re.I)
+
 def coins_of(txt):
     return [c for c, rx in COINS if rx.search(txt)][:6]
 
@@ -133,6 +136,7 @@ def fetch_feed(f):
         if f.get('gn'):  # judul "Headline - Publisher"
             m = re.match(r'(.*) - ([^-]+)$', title)
             if m: title, src = m.group(1).strip(), (d.get('src2') or m.group(2)).strip() + ' (GN)'
+            if JUNK_SRC.search(src) or JUNK_T.search(title): continue  # halaman harga/konversi exchange, bukan berita
             summ = ''
         res.append({'t': title, 'u': d['link'], 's': src, 'k': f['kind'], 'ts': int(when),
                     'x': summ, 'by': f.get('who') or strip(d.get('author', ''))[:40]})
