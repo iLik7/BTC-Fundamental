@@ -163,20 +163,19 @@ function render(){
 }
 function stats(){
   const now=Date.now()/1000, S={};
-  for(const i of D.items){const age=now-i.ts;if(age>86400*2||i.k==='ct')continue;
-    for(const c of (i.c||[])){const s=S[c]=S[c]||{n:0,p:0,b:0,r:0,z:0};
-      if(age<=86400){s.n++;i.se>0?s.b++:i.se<0?s.r++:s.z++}else s.p++}}
+  for(const i of D.items){const age=now-i.ts;if(age>86400||i.k==='ct')continue;
+    for(const c of (i.c||[])){const s=S[c]=S[c]||{n:0,h:0,b:0,r:0,z:0};
+      if(age<=86400){s.n++;if(age<=21600)s.h++;i.se>0?s.b++:i.se<0?s.r++:s.z++}}}
   return S;
 }
 function mood(s){if(!s||!s.n)return['sepi','nt'];const k=(s.b-s.r)/s.n;return k>=.15?['Bullish','up']:k<=-.15?['Bearish','dn']:['Netral','nt']}
 function trend(){
   if(!D)return;const S=stats();
-  $('#focus').innerHTML=FOCUS.map(c=>{const s=S[c]||{n:0,p:0,b:0,r:0,z:0},[m,cl]=mood(s),t=s.n||1;
-    const d=s.n-s.p;
+  $('#focus').innerHTML=FOCUS.map(c=>{const s=S[c]||{n:0,h:0,b:0,r:0,z:0},[m,cl]=mood(s),t=s.n||1;
     return `<button class="fc${coin===c?' on':''}" data-c="${c}"><div class="sym">${sym(c)}<small>${CNAME[c]}</small></div>
     <div class="lbl ${cl}">${m}${s.n?` · ${Math.round(s.b/t*100)}% / ${Math.round(s.r/t*100)}%`:''}</div>
     <div class="sbar"><i class="b" style="width:${s.b/t*100}%"></i><i class="n" style="width:${s.z/t*100}%"></i><i class="r" style="width:${s.r/t*100}%"></i></div>
-    <div class="cnt"><span>${s.n} berita</span><span class="${d>0?'up':d<0?'dn':'nt'}">${s.p||s.n?(d>0?'▲':d<0?'▼':'=')+' '+Math.abs(d)+' vs kmrn':''}</span></div></button>`}).join('');
+    <div class="cnt"><span>${s.n} berita</span><span class="${s.h?'up':'nt'}" title="berita 6 jam terakhir">${s.h} dlm 6 jam</span></div></button>`}).join('');
   const oth=Object.entries(S).filter(([c,s])=>!FOCUS.includes(c)&&s.n>0&&c!=='USDT'&&c!=='USDC').sort((a,b)=>b[1].n-a[1].n).slice(0,12);
   $('#others').innerHTML=oth.length?'<span>Lagi rame:</span>'+oth.map(([c,s])=>{const[m,cl]=mood(s);return `<button class="oc${coin===c?' on':''}" data-c="${esc(c)}">${esc(c)} <span class="${cl}">${cl==='up'?'▲':cl==='dn'?'▼':'·'}</span> ${s.n}</button>`}).join(''):'';
 }
