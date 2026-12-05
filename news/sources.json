@@ -80,6 +80,69 @@
    "filter": false
   },
   {
+   "name": "Bitcoinist",
+   "kind": "news",
+   "url": "https://bitcoinist.com/feed/",
+   "filter": false,
+   "cap": 25
+  },
+  {
+   "name": "NewsBTC",
+   "kind": "news",
+   "url": "https://www.newsbtc.com/feed/",
+   "filter": false,
+   "cap": 25
+  },
+  {
+   "name": "U.Today",
+   "kind": "news",
+   "url": "https://u.today/rss",
+   "filter": false,
+   "cap": 25
+  },
+  {
+   "name": "DL News",
+   "kind": "news",
+   "url": "https://www.dlnews.com/arc/outboundfeeds/rss/",
+   "filter": false,
+   "cap": 25
+  },
+  {
+   "name": "Crypto Briefing",
+   "kind": "news",
+   "url": "https://cryptobriefing.com/feed/",
+   "filter": false,
+   "cap": 25
+  },
+  {
+   "name": "Cryptonews",
+   "kind": "news",
+   "url": "https://cryptonews.com/news/feed/",
+   "filter": false,
+   "cap": 25
+  },
+  {
+   "name": "CoinJournal",
+   "kind": "news",
+   "url": "https://coinjournal.net/feed/",
+   "filter": false,
+   "cap": 25
+  },
+  {
+   "name": "The Crypto Basic",
+   "kind": "news",
+   "url": "https://thecryptobasic.com/feed/",
+   "filter": false,
+   "cap": 25
+  },
+  {
+   "name": "Crypto Potato",
+   "kind": "news",
+   "url": "https://cryptopotato.com/feed/",
+   "filter": false,
+   "cap": 25
+  },
+  {
    "name": "GN Bitcoin",
    "kind": "news",
    "url": "https://news.google.com/rss/search?q=bitcoin+when:1d&hl=en-US&gl=US&ceid=US:en",

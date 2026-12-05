@@ -46,6 +46,9 @@ BEAR = re.compile(r'\b(fall\w*|fell|drop\w*|plung\w*|crash\w*|slump\w*|tumbl\w*|
 JUNK_SRC = re.compile(r'^(bybit|binance|coinmarketcap|coingecko|kraken|okx|coinbase|crypto\.com|kucoin|gate\.io|mexc|bitget|htx|coinstats|coincodex|investing\.com|tradingview|livecoinwatch|cryptorank)\b', re.I)
 JUNK_T = re.compile(r'^convert \d|price today|live price|price chart|to usd\b.*converter|price prediction 20\d\d', re.I)
 
+# "Penting": peristiwa yang biasanya gerakin harga. Kata kunci + dibahas >=3 sumber.
+IMPORTANT = re.compile(r'\b(hack(ed)?|exploit(ed)?|stolen|drained|breach|etf (approv\w*|reject\w*|launch\w*|filing)|approves? .*etf|sec (sues|charges|approv\w*|drops)|fomc|rate (cut|hike|decision)|fed (cuts|hikes|holds)|cpi (report|data)|listing on (binance|coinbase|upbit|robinhood)|(binance|coinbase|upbit|robinhood) (to )?lists?|delist\w*|liquidat\w* (of )?\$\d|\$\d+(\.\d+)? ?(billion|b\b)|bankrupt\w*|insolv\w*|arrest\w*|halt(s|ed)? (withdrawals|trading)|depeg\w*|executive order|strategic (bitcoin )?reserve|signed into law|all-time high|record high|flash crash)\b', re.I)
+
 def coins_of(txt):
     return [c for c, rx in COINS if rx.search(txt)][:6]
 
@@ -196,6 +199,7 @@ def main():
         it['tg'] = [t for t, rx in TAGS if rx.search(txt)][:3]
         it['c'] = coins_of(txt)
         it['se'] = sentiment(it['t']) or sentiment(txt)  # judul dulu, ringkasan buat tie-break
+        imp = bool(IMPORTANT.search(it['t']))
         if it['k'] in ('news',):
             srcs = {uniq[j]['s'] for j in range(len(uniq)) if j != i and uniq[j]['k'] == 'news' and toks[i] and toks[j]
                     and len(toks[i] & toks[j]) / len(toks[i] | toks[j]) >= 0.34}
@@ -203,6 +207,7 @@ def main():
             it['h'] = len(srcs)
         else:
             it['h'] = 0
+        it['im'] = 1 if (imp or it['h'] >= 3) else 0
     uniq = uniq[:600]
     data = {'updated': int(NOW), 'items': uniq, 'sources': sources,
             'ct': CFG.get('ct_accounts', []), 'focus': CFG.get('focus', [])}

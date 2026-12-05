@@ -76,6 +76,10 @@ input[type=search]:focus{outline:none;border-color:var(--gold2)}
 .cb.up{border-color:#b9dcc9;background:#eef7f1;color:var(--green)}.cb.dn{border-color:#e6c3c3;background:#fbf0f0;color:var(--red)}
 .cb.fx{font-weight:500}
 .sent{font-size:10px;font-weight:500}
+.imp{font-size:9.5px;font-weight:500;letter-spacing:.05em;color:#fff;background:var(--red);padding:0 6px;border-radius:2px}
+.it.im{background:#fffaf6}
+.fc .px{font-size:12px;margin-top:2px;display:flex;justify-content:space-between;align-items:baseline}
+.fc .px b{font-weight:500;color:var(--ink)}
 .sep{width:1px;height:16px;background:var(--line);margin:0 3px}
 </style></head><body>
 <div class="wrap">
@@ -90,6 +94,7 @@ input[type=search]:focus{outline:none;border-color:var(--gold2)}
   <div class="bar" id="kinds">
     <button class="f on" data-k="all">Semua</button>
     <button class="f" data-k="hot">🔥 Trending</button>
+    <button class="f" data-k="imp">❗ Penting</button>
     <button class="f" data-k="news">Berita</button>
     <button class="f" data-k="ct">CT &amp; Riset</button>
     <button class="f" data-k="x">X</button>
@@ -98,7 +103,7 @@ input[type=search]:focus{outline:none;border-color:var(--gold2)}
   <div class="chips" id="chips"></div>
   <div class="list" id="list"><div class="empty">memuat berita…</div></div>
   <button class="more" id="more" style="display:none">tampilkan lebih banyak</button>
-  <div class="foot">Diperbarui otomatis tiap ±20 menit dari RSS (GitHub Action). Sentimen bull/bear dihitung otomatis dari kata kunci judul, jadi anggap sebagai petunjuk kasar. Bukan saran finansial.</div>
+  <div class="foot">Diperbarui otomatis tiap ±20 menit dari RSS (GitHub Action). Harga dari CoinGecko. Label PENTING = kata kunci peristiwa besar (hack, ETF, SEC, Fed, listing, dll) atau dibahas ≥3 media. Sentimen bull/bear dihitung otomatis dari kata kunci judul, jadi anggap sebagai petunjuk kasar. Bukan saran finansial.</div>
 </main>
 <aside class="side">
   <section>
@@ -141,6 +146,7 @@ function filtered(){
   let a=D.items;
   const now=Date.now()/1000;
   if(kind==='hot')a=a.filter(i=>i.h>=1&&now-i.ts<86400*1.5).sort((x,y)=>(y.h-x.h)||(y.ts-x.ts));
+  else if(kind==='imp')a=a.filter(i=>i.im);
   else if(kind!=='all')a=a.filter(i=>i.k===kind);
   if(coin)a=a.filter(i=>(i.c||[]).includes(coin));
   if(sent)a=a.filter(i=>i.se===sent);
@@ -152,11 +158,11 @@ function render(){
   if(!D)return;
   const a=filtered(), L=$('#list');
   if(!a.length){L.innerHTML=`<div class="empty">${D.items.length?'Ga ada berita yang cocok sama filter ini.':'Belum ada data. Feed pertama muncul setelah GitHub Action jalan.'}</div>`;$('#more').style.display='none';return}
-  L.innerHTML=a.slice(0,limit).map(i=>`<div class="it${i.ts>lastSeen&&lastSeen?' new':''}">
+  L.innerHTML=a.slice(0,limit).map(i=>`<div class="it${i.ts>lastSeen&&lastSeen?' new':''}${i.im?' im':''}">
     <div class="tm"><b>${ago(i.ts)}</b>${clock(i.ts)}</div>
     <div><a class="ttl" href="${esc(safeUrl(i.u))}" target="_blank" rel="noopener noreferrer">${esc(i.t)}</a>
     ${i.x?`<div class="sum">${esc(i.x)}</div>`:''}
-    <div class="row">${i.se?`<span class="sent ${i.se>0?'up':'dn'}">${i.se>0?'▲ bull':'▼ bear'}</span>`:''}${(i.c||[]).map(c=>`<span class="cb ${FOCUS.includes(c)?'fx ':''}${i.se>0?'up':i.se<0?'dn':''}" data-c="${esc(c)}" title="filter ${esc(sym(c))}">${esc(sym(c))}</span>`).join('')}<span class="k k-${esc(i.k)}">${esc(KIND[i.k]||i.k)}</span><span class="src">${esc(i.s)}</span>${i.by&&i.by!==i.s?`<span>· ${esc(i.by)}</span>`:''}
+    <div class="row">${i.im?'<span class="imp">PENTING</span>':''}${i.se?`<span class="sent ${i.se>0?'up':'dn'}">${i.se>0?'▲ bull':'▼ bear'}</span>`:''}${(i.c||[]).map(c=>`<span class="cb ${FOCUS.includes(c)?'fx ':''}${i.se>0?'up':i.se<0?'dn':''}" data-c="${esc(c)}" title="filter ${esc(sym(c))}">${esc(sym(c))}</span>`).join('')}<span class="k k-${esc(i.k)}">${esc(KIND[i.k]||i.k)}</span><span class="src">${esc(i.s)}</span>${i.by&&i.by!==i.s?`<span>· ${esc(i.by)}</span>`:''}
     ${(i.tg||[]).map(t=>`<span class="tg">${esc(t)}</span>`).join('')}
     ${i.h?`<span class="hot">🔥 +${i.h} sumber</span>`:''}</div></div></div>`).join('');
   $('#more').style.display=a.length>limit?'block':'none';
@@ -169,10 +175,16 @@ function stats(){
   return S;
 }
 function mood(s){if(!s||!s.n)return['sepi','nt'];const k=(s.b-s.r)/s.n;return k>=.15?['Bullish','up']:k<=-.15?['Bearish','dn']:['Netral','nt']}
+const CGID={BTC:'bitcoin',ETH:'ethereum',SOL:'solana',HYPE:'hyperliquid',SPX:'spx6900'};let PX={};
+function fmt(v){return v>=1000?v.toLocaleString('en-US',{maximumFractionDigits:0}):v>=1?v.toFixed(2):v.toPrecision(3)}
+function pxHtml(c){const p=PX[CGID[c]];if(!p||p.usd==null)return'<div class="px"><b>–</b></div>';const ch=p.usd_24h_change||0;
+  return `<div class="px"><b>$${fmt(p.usd)}</b><span class="${ch>=0?'up':'dn'}">${ch>=0?'+':''}${ch.toFixed(1)}%</span></div>`}
+async function prices(){try{const r=await fetch('https://api.coingecko.com/api/v3/simple/price?ids='+Object.values(CGID).join(',')+'&vs_currencies=usd&include_24hr_change=true');
+  if(r.ok){PX=await r.json();trend()}}catch(e){}}
 function trend(){
   if(!D)return;const S=stats();
   $('#focus').innerHTML=FOCUS.map(c=>{const s=S[c]||{n:0,h:0,b:0,r:0,z:0},[m,cl]=mood(s),t=s.n||1;
-    return `<button class="fc${coin===c?' on':''}" data-c="${c}"><div class="sym">${sym(c)}<small>${CNAME[c]}</small></div>
+    return `<button class="fc${coin===c?' on':''}" data-c="${c}"><div class="sym">${sym(c)}<small>${CNAME[c]}</small></div>${pxHtml(c)}
     <div class="lbl ${cl}">${m}${s.n?` · ${Math.round(s.b/t*100)}% / ${Math.round(s.r/t*100)}%`:''}</div>
     <div class="sbar"><i class="b" style="width:${s.b/t*100}%"></i><i class="n" style="width:${s.z/t*100}%"></i><i class="r" style="width:${s.r/t*100}%"></i></div>
     <div class="cnt"><span>${s.n} berita</span><span class="${s.h?'up':'nt'}" title="berita 6 jam terakhir">${s.h} dlm 6 jam</span></div></button>`}).join('');
@@ -203,7 +215,7 @@ async function load(force){
     $('#dot').classList.add('stale');
   }
 }
-load();
+load();prices();setInterval(prices,2*60*1000);
 setInterval(load,5*60*1000);setInterval(stamp,30*1000);
 addEventListener('beforeunload',()=>{try{localStorage.setItem('btcnews_seen',Math.floor(Date.now()/1000))}catch(e){}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){try{localStorage.setItem('btcnews_seen',Math.floor(Date.now()/1000))}catch(e){}}});
