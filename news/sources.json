@@ -122,20 +122,6 @@
    "cap": 25
   },
   {
-   "name": "CoinJournal",
-   "kind": "news",
-   "url": "https://coinjournal.net/feed/",
-   "filter": false,
-   "cap": 25
-  },
-  {
-   "name": "The Crypto Basic",
-   "kind": "news",
-   "url": "https://thecryptobasic.com/feed/",
-   "filter": false,
-   "cap": 25
-  },
-  {
    "name": "Crypto Potato",
    "kind": "news",
    "url": "https://cryptopotato.com/feed/",
