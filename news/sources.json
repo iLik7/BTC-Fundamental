@@ -11,7 +11,7 @@
    "name": "The Block",
    "kind": "news",
    "url": "https://www.theblock.co/rss.xml",
-   "filter": false
+   "filter": true
   },
   {
    "name": "Bitcoin Magazine",
@@ -29,13 +29,13 @@
    "name": "Decrypt",
    "kind": "news",
    "url": "https://decrypt.co/feed",
-   "filter": false
+   "filter": true
   },
   {
    "name": "Blockworks",
    "kind": "news",
    "url": "https://blockworks.co/feed",
-   "filter": false
+   "filter": true
   },
   {
    "name": "CryptoSlate",
@@ -47,7 +47,7 @@
    "name": "Protos",
    "kind": "news",
    "url": "https://protos.com/feed/",
-   "filter": false
+   "filter": true
   },
   {
    "name": "Bitcoin.com News",
@@ -65,7 +65,7 @@
    "name": "Unchained",
    "kind": "news",
    "url": "https://unchainedcrypto.com/feed/",
-   "filter": false
+   "filter": true
   },
   {
    "name": "CoinGape",
@@ -78,6 +78,55 @@
    "kind": "news",
    "url": "https://beincrypto.com/feed/",
    "filter": false
+  },
+  {
+   "name": "Bitcoinist",
+   "kind": "news",
+   "url": "https://bitcoinist.com/feed/",
+   "filter": false,
+   "cap": 25
+  },
+  {
+   "name": "NewsBTC",
+   "kind": "news",
+   "url": "https://www.newsbtc.com/feed/",
+   "filter": false,
+   "cap": 25
+  },
+  {
+   "name": "U.Today",
+   "kind": "news",
+   "url": "https://u.today/rss",
+   "filter": false,
+   "cap": 25
+  },
+  {
+   "name": "DL News",
+   "kind": "news",
+   "url": "https://www.dlnews.com/arc/outboundfeeds/rss/",
+   "filter": true,
+   "cap": 25
+  },
+  {
+   "name": "Crypto Briefing",
+   "kind": "news",
+   "url": "https://cryptobriefing.com/feed/",
+   "filter": true,
+   "cap": 25
+  },
+  {
+   "name": "Cryptonews",
+   "kind": "news",
+   "url": "https://cryptonews.com/news/feed/",
+   "filter": false,
+   "cap": 25
+  },
+  {
+   "name": "Crypto Potato",
+   "kind": "news",
+   "url": "https://cryptopotato.com/feed/",
+   "filter": false,
+   "cap": 25
   },
   {
    "name": "GN Bitcoin",
@@ -192,6 +241,71 @@
   "https://nitter.space"
  ],
  "ct_accounts": [
+  {
+   "h": "GiganticRebirth",
+   "n": "GCR",
+   "g": "Trader / Call presisi"
+  },
+  {
+   "h": "NoLimitGains",
+   "n": "NoLimit",
+   "g": "Trader / Call presisi"
+  },
+  {
+   "h": "HsakaTrades",
+   "n": "Hsaka",
+   "g": "Trader / Call presisi"
+  },
+  {
+   "h": "CryptoDonAlt",
+   "n": "DonAlt",
+   "g": "Trader / Call presisi"
+  },
+  {
+   "h": "Pentosh1",
+   "n": "Pentoshi",
+   "g": "Trader / Call presisi"
+  },
+  {
+   "h": "CryptoKaleo",
+   "n": "Kaleo",
+   "g": "Trader / Call presisi"
+  },
+  {
+   "h": "SmartContracter",
+   "n": "Bluntz",
+   "g": "Trader / Call presisi"
+  },
+  {
+   "h": "CredibleCrypto",
+   "n": "Credible Crypto",
+   "g": "Trader / Call presisi"
+  },
+  {
+   "h": "rektcapital",
+   "n": "Rekt Capital",
+   "g": "Trader / Call presisi"
+  },
+  {
+   "h": "cobie",
+   "n": "Cobie",
+   "g": "Trader / Call presisi"
+  },
+  {
+   "h": "blknoiz06",
+   "n": "Ansem",
+   "g": "Trader / Call presisi"
+  },
+  {
+   "h": "Tradermayne",
+   "n": "Mayne",
+   "g": "Trader / Call presisi"
+  },
+  {
+   "h": "CryptoCapo_",
+   "n": "il Capo",
+   "g": "Trader / Call presisi"
+  },
   {
    "h": "MustStopMurad",
    "n": "Murad",
