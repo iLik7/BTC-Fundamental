@@ -242,46 +242,6 @@
  ],
  "ct_accounts": [
   {
-   "h": "MustStopMurad",
-   "n": "Murad",
-   "g": "SPX6900"
-  },
-  {
-   "h": "spx6900",
-   "n": "SPX6900 (resmi)",
-   "g": "SPX6900"
-  },
-  {
-   "h": "Apostle_spx6900",
-   "n": "Apostle SPX6900",
-   "g": "SPX6900"
-  },
-  {
-   "h": "wigger",
-   "n": "Sam Hyde",
-   "g": "SPX6900"
-  },
-  {
-   "h": "kamalravikant",
-   "n": "Kamal Ravikant",
-   "g": "SPX6900"
-  },
-  {
-   "h": "Matthew_C_Beck",
-   "n": "Matt Beck",
-   "g": "SPX6900"
-  },
-  {
-   "h": "dgt10011",
-   "n": "Jeff Park",
-   "g": "SPX6900"
-  },
-  {
-   "h": "JoeCarlasare",
-   "n": "Joe Carlasare",
-   "g": "SPX6900"
-  },
-  {
    "h": "GiganticRebirth",
    "n": "GCR",
    "g": "Trader / Call presisi"
@@ -345,6 +305,46 @@
    "h": "CryptoCapo_",
    "n": "il Capo",
    "g": "Trader / Call presisi"
+  },
+  {
+   "h": "MustStopMurad",
+   "n": "Murad",
+   "g": "SPX6900"
+  },
+  {
+   "h": "spx6900",
+   "n": "SPX6900 (resmi)",
+   "g": "SPX6900"
+  },
+  {
+   "h": "Apostle_spx6900",
+   "n": "Apostle SPX6900",
+   "g": "SPX6900"
+  },
+  {
+   "h": "wigger",
+   "n": "Sam Hyde",
+   "g": "SPX6900"
+  },
+  {
+   "h": "kamalravikant",
+   "n": "Kamal Ravikant",
+   "g": "SPX6900"
+  },
+  {
+   "h": "Matthew_C_Beck",
+   "n": "Matt Beck",
+   "g": "SPX6900"
+  },
+  {
+   "h": "dgt10011",
+   "n": "Jeff Park",
+   "g": "SPX6900"
+  },
+  {
+   "h": "JoeCarlasare",
+   "n": "Joe Carlasare",
+   "g": "SPX6900"
   },
   {
    "h": "saylor",
