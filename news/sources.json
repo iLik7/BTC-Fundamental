@@ -1,0 +1,353 @@
+{
+ "_note": "Sumber tab News (semua crypto, fokus BTC/ETH/SOL/HYPE/SPX6900). Action jalan tiap 20 menit. filter=true -> cuma item yang nyebut crypto. gn=true -> feed Google News (judul 'Headline - Publisher'). cap = maks item per feed. kind: news | ct. must = regex wajib cocok di judul/ringkasan (buang hasil Google News yang nyasar).",
+ "feeds": [
+  {
+   "name": "CoinDesk",
+   "kind": "news",
+   "url": "https://www.coindesk.com/arc/outboundfeeds/rss/",
+   "filter": false
+  },
+  {
+   "name": "The Block",
+   "kind": "news",
+   "url": "https://www.theblock.co/rss.xml",
+   "filter": false
+  },
+  {
+   "name": "Bitcoin Magazine",
+   "kind": "news",
+   "url": "https://bitcoinmagazine.com/.rss/full/",
+   "filter": false
+  },
+  {
+   "name": "Cointelegraph",
+   "kind": "news",
+   "url": "https://cointelegraph.com/rss",
+   "filter": false
+  },
+  {
+   "name": "Decrypt",
+   "kind": "news",
+   "url": "https://decrypt.co/feed",
+   "filter": false
+  },
+  {
+   "name": "Blockworks",
+   "kind": "news",
+   "url": "https://blockworks.co/feed",
+   "filter": false
+  },
+  {
+   "name": "CryptoSlate",
+   "kind": "news",
+   "url": "https://cryptoslate.com/feed/",
+   "filter": false
+  },
+  {
+   "name": "Protos",
+   "kind": "news",
+   "url": "https://protos.com/feed/",
+   "filter": false
+  },
+  {
+   "name": "Bitcoin.com News",
+   "kind": "news",
+   "url": "https://news.bitcoin.com/feed/",
+   "filter": false
+  },
+  {
+   "name": "The Defiant",
+   "kind": "news",
+   "url": "https://thedefiant.io/api/feed",
+   "filter": false
+  },
+  {
+   "name": "Unchained",
+   "kind": "news",
+   "url": "https://unchainedcrypto.com/feed/",
+   "filter": false
+  },
+  {
+   "name": "CoinGape",
+   "kind": "news",
+   "url": "https://coingape.com/feed/",
+   "filter": false
+  },
+  {
+   "name": "BeInCrypto",
+   "kind": "news",
+   "url": "https://beincrypto.com/feed/",
+   "filter": false
+  },
+  {
+   "name": "GN Bitcoin",
+   "kind": "news",
+   "url": "https://news.google.com/rss/search?q=bitcoin+when:1d&hl=en-US&gl=US&ceid=US:en",
+   "filter": false,
+   "gn": true,
+   "cap": 25,
+   "must": "bitcoin|btc"
+  },
+  {
+   "name": "GN Ethereum",
+   "kind": "news",
+   "url": "https://news.google.com/rss/search?q=ethereum+when:1d&hl=en-US&gl=US&ceid=US:en",
+   "filter": false,
+   "gn": true,
+   "cap": 25,
+   "must": "ethereum|\\beth\\b|ether"
+  },
+  {
+   "name": "GN Solana",
+   "kind": "news",
+   "url": "https://news.google.com/rss/search?q=solana+crypto+when:1d&hl=en-US&gl=US&ceid=US:en",
+   "filter": false,
+   "gn": true,
+   "cap": 25,
+   "must": "solana|\\bsol\\b"
+  },
+  {
+   "name": "GN Hyperliquid",
+   "kind": "news",
+   "url": "https://news.google.com/rss/search?q=hyperliquid+when:2d&hl=en-US&gl=US&ceid=US:en",
+   "filter": false,
+   "gn": true,
+   "cap": 25,
+   "must": "hyperliquid|\\bhype\\b"
+  },
+  {
+   "name": "GN SPX6900",
+   "kind": "news",
+   "url": "https://news.google.com/rss/search?q=%22SPX6900%22+OR+%22Murad+Mahmudov%22+when:7d&hl=en-US&gl=US&ceid=US:en",
+   "filter": false,
+   "gn": true,
+   "cap": 25,
+   "must": "spx ?6900|murad",
+   "maxh": 168
+  },
+  {
+   "name": "GN Crypto",
+   "kind": "news",
+   "url": "https://news.google.com/rss/search?q=crypto+market+when:1d&hl=en-US&gl=US&ceid=US:en",
+   "filter": false,
+   "gn": true,
+   "cap": 25
+  },
+  {
+   "name": "Bitcoin Optech",
+   "kind": "ct",
+   "url": "https://bitcoinops.org/feed.xml",
+   "who": "Bitcoin Optech (dev)",
+   "filter": false
+  },
+  {
+   "name": "Lyn Alden",
+   "kind": "ct",
+   "url": "https://www.lynalden.com/feed/",
+   "who": "@LynAldenContact",
+   "filter": true
+  },
+  {
+   "name": "Nic Carter",
+   "kind": "ct",
+   "url": "https://medium.com/feed/@nic__carter",
+   "who": "@nic__carter",
+   "filter": true
+  },
+  {
+   "name": "Jameson Lopp",
+   "kind": "ct",
+   "url": "https://blog.lopp.net/rss/",
+   "who": "@lopp",
+   "filter": false
+  },
+  {
+   "name": "Checkonchain",
+   "kind": "ct",
+   "url": "https://newsletter.checkonchain.com/feed",
+   "who": "@_Checkmatey_",
+   "filter": false
+  },
+  {
+   "name": "Arthur Hayes",
+   "kind": "ct",
+   "url": "https://cryptohayes.medium.com/feed",
+   "who": "@CryptoHayes",
+   "filter": true
+  },
+  {
+   "name": "Stephan Livera",
+   "kind": "ct",
+   "url": "https://stephanlivera.com/feed/",
+   "who": "@stephanlivera",
+   "filter": false
+  }
+ ],
+ "nitter_instances": [
+  "https://nitter.net",
+  "https://nitter.privacydev.net",
+  "https://nitter.poast.org",
+  "https://xcancel.com",
+  "https://nitter.tiekoetter.com",
+  "https://nitter.space"
+ ],
+ "ct_accounts": [
+  {
+   "h": "MustStopMurad",
+   "n": "Murad",
+   "g": "SPX6900"
+  },
+  {
+   "h": "spx6900",
+   "n": "SPX6900 (resmi)",
+   "g": "SPX6900"
+  },
+  {
+   "h": "Apostle_spx6900",
+   "n": "Apostle SPX6900",
+   "g": "SPX6900"
+  },
+  {
+   "h": "wigger",
+   "n": "Sam Hyde",
+   "g": "SPX6900"
+  },
+  {
+   "h": "kamalravikant",
+   "n": "Kamal Ravikant",
+   "g": "SPX6900"
+  },
+  {
+   "h": "Matthew_C_Beck",
+   "n": "Matt Beck",
+   "g": "SPX6900"
+  },
+  {
+   "h": "dgt10011",
+   "n": "Jeff Park",
+   "g": "SPX6900"
+  },
+  {
+   "h": "JoeCarlasare",
+   "n": "Joe Carlasare",
+   "g": "SPX6900"
+  },
+  {
+   "h": "saylor",
+   "n": "Michael Saylor",
+   "g": "OG / Treasury"
+  },
+  {
+   "h": "adam3us",
+   "n": "Adam Back",
+   "g": "OG / Treasury"
+  },
+  {
+   "h": "saifedean",
+   "n": "Saifedean Ammous",
+   "g": "OG / Treasury"
+  },
+  {
+   "h": "real_vijay",
+   "n": "Vijay Boyapati",
+   "g": "OG / Treasury"
+  },
+  {
+   "h": "BitcoinPierre",
+   "n": "Pierre Rochard",
+   "g": "OG / Treasury"
+  },
+  {
+   "h": "LynAldenContact",
+   "n": "Lyn Alden",
+   "g": "Macro"
+  },
+  {
+   "h": "PrestonPysh",
+   "n": "Preston Pysh",
+   "g": "Macro"
+  },
+  {
+   "h": "JoeConsorti",
+   "n": "Joe Consorti",
+   "g": "Macro"
+  },
+  {
+   "h": "nic__carter",
+   "n": "Nic Carter",
+   "g": "Macro"
+  },
+  {
+   "h": "CryptoHayes",
+   "n": "Arthur Hayes",
+   "g": "Macro"
+  },
+  {
+   "h": "_Checkmatey_",
+   "n": "James Check",
+   "g": "On-chain"
+  },
+  {
+   "h": "woonomic",
+   "n": "Willy Woo",
+   "g": "On-chain"
+  },
+  {
+   "h": "DylanLeClair_",
+   "n": "Dylan LeClair",
+   "g": "On-chain"
+  },
+  {
+   "h": "glassnode",
+   "n": "Glassnode",
+   "g": "On-chain"
+  },
+  {
+   "h": "EricBalchunas",
+   "n": "Eric Balchunas",
+   "g": "ETF / Flows"
+  },
+  {
+   "h": "JSeyff",
+   "n": "James Seyffart",
+   "g": "ETF / Flows"
+  },
+  {
+   "h": "intangiblecoins",
+   "n": "Alex Thorn",
+   "g": "ETF / Flows"
+  },
+  {
+   "h": "lopp",
+   "n": "Jameson Lopp",
+   "g": "Dev / Security"
+  },
+  {
+   "h": "ODELL",
+   "n": "Matt Odell",
+   "g": "Dev / Security"
+  },
+  {
+   "h": "MartyBent",
+   "n": "Marty Bent",
+   "g": "Dev / Security"
+  },
+  {
+   "h": "tier10k",
+   "n": "db (tier10k)",
+   "g": "Breaking"
+  },
+  {
+   "h": "BitcoinMagazine",
+   "n": "Bitcoin Magazine",
+   "g": "Breaking"
+  }
+ ],
+ "focus": [
+  "BTC",
+  "ETH",
+  "SOL",
+  "HYPE",
+  "SPX"
+ ]
+}
