@@ -41,7 +41,7 @@ section{padding-top:2.6rem;scroll-margin-top:60px}
 .tl{display:flex;flex-direction:column}
 .tr{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;padding:11px 0;border-bottom:1px solid var(--b)}
 .tr:last-child{border-bottom:none}
-.tr b{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:500;line-height:1.3}
+.tr>b{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:500;line-height:1.3}
 .tr span{color:var(--t2)}
 @media(max-width:560px){.tr{grid-template-columns:minmax(0,1fr);gap:2px}}
 .note{font-size:12px;color:var(--t2);background:var(--bg2);border-left:2px solid var(--gb);padding:12px 16px;margin-top:1.2rem}
@@ -97,6 +97,7 @@ ol,ul{padding-left:1.3em;color:var(--t2)}li{margin-bottom:6px;max-width:72ch}
  <button class="btn" data-go="smine">4 · Mining &amp; Grover</button>
  <button class="btn" data-go="smyth">5 · Mitos vs fakta</button>
  <button class="btn" data-go="sdo">6 · Yang perlu kamu lakukan</button>
+ <button class="btn" data-go="swill">7 · Kata William Sutanto</button>
 </nav>
 
 <section id="s101">
@@ -235,7 +236,47 @@ ol,ul{padding-left:1.3em;color:var(--t2)}li{margin-bottom:6px;max-width:72ch}
   <p style="font-size:12px">Koin di alamat yang belum pernah mengirim hanya terlihat hash-nya, jadi jauh lebih aman.</p>
  </div>
 </div>
-<div class="ft">Materi edukasi, bukan saran keuangan. Angka perkiraan dicantumkan dengan kata "sekitar". Status mesin kuantum berdasarkan publikasi hingga pertengahan 2026; cek sumber primer untuk kabar terbaru.</div>
+</section>
+
+<section id="swill">
+<div class="sec">7 · Kata William Sutanto</div>
+<h2>Dari <em>quantum resistance</em> ke <em>quantum readiness</em></h2>
+<p>William Sutanto, Co-Founder &amp; CEO Indodax, membahas kekhawatiran kuantum yang sempat menekan harga Bitcoin awal Desember 2026. Pesan utamanya: risiko ini nyata tapi jangka panjang, dan justru bisa mempercepat Bitcoin menjadi lebih kuat.</p>
+<div class="two">
+ <div>
+  <div class="sq" style="aspect-ratio:16/9;max-width:none"><iframe src="https://www.youtube-nocookie.com/embed/E4vPE2aidyk" title="Apakah Quantum Computing Ancaman Terbesar Bitcoin?" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+  <p style="font-size:12px;margin-top:8px">Video: <a href="https://www.youtube.com/watch?v=E4vPE2aidyk" target="_blank" rel="noopener" style="color:var(--gold)">Apakah Quantum Computing Ancaman Terbesar Bitcoin?</a> · kanal Sulianto Indria Putra</p>
+ </div>
+ <div class="cards" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+  <div class="c" style="--bar:var(--red)"><div class="l">Harga sempat</div><div class="v neg">$41.000</div><div class="s">di tengah kekhawatiran kuantum</div></div>
+  <div class="c" style="--bar:var(--red)"><div class="l">Sabtu 5 Des 2026</div><div class="v neg">−25% / pekan</div><div class="s">sekitar $44.000, −12% dalam 24 jam (CoinMarketCap)</div></div>
+  <div class="c" style="--bar:var(--gold)"><div class="l">Likuidasi 24 jam</div><div class="v gd">$987 juta</div><div class="s">$678 juta dari posisi long (CoinGlass)</div></div>
+  <div class="c" style="--bar:var(--gold)"><div class="l">Pemicu</div><div class="v gd">Seruan NSA</div><div class="s">percepat transisi ke kriptografi pascakuantum</div></div>
+ </div>
+</div>
+
+<h3 style="margin-top:1.6rem">Ilmu dari William, dipecah jadi 5 poin</h3>
+<div class="panel tl">
+ <div class="tr"><b>1 · Yang terancam: tanda tangan</b><span>Komputer kuantum yang cukup kuat berpotensi melemahkan <b>skema tanda tangan digital</b> yang mengotorisasi transaksi Bitcoin. Ini persis algoritma Shor di <a href="#" data-go="sshor" style="color:var(--gold)">bagian 3</a>, bukan soal mining.</span></div>
+ <div class="tr"><b>2 · Ketakutan = bahan bakar</b><span>"Semakin besar perhatian terhadap risiko quantum computing, semakin besar pula dorongan bagi para pengembang untuk mempercepat pengembangan teknologi yang tahan terhadap ancaman tersebut, termasuk mendorong tercapainya konsensus untuk penerapannya."</span></div>
+ <div class="tr"><b>3 · Kalau dimitigasi, Bitcoin menguat</b><span>Bila risiko ini berhasil diatasi, salah satu kekhawatiran terbesar investor terhadap Bitcoin dari sisi teknologi ikut berkurang. Krisis kepercayaan bisa berubah jadi peluang jangka panjang.</span></div>
+ <div class="tr"><b>4 · Dua sisi kesiapan</b><span><b>Quantum resistance</b> adalah tugas industri: developer membangun kriptografi tahan kuantum. <b>Quantum readiness</b> adalah tugas kita: paham cara menyimpan aset, update wallet, dan mengikuti perkembangan keamanan blockchain.</span></div>
+ <div class="tr"><b>5 · Disiplin risiko</b><span>Kejatuhan ini diperparah likuidasi dari dana pinjaman. Pesannya: hindari dana pinjaman dan dana kebutuhan sehari-hari, pakai <b>dana dingin</b> yang memang dialokasikan untuk investasi.</span></div>
+</div>
+
+<h3 style="margin-top:1.6rem">Peta jalan pascakuantum yang disebut</h3>
+<div class="scroll"><table>
+<thead><tr><th>Jaringan</th><th>Rencana</th></tr></thead>
+<tbody>
+<tr><td>Bitcoin</td><td>Pengembang menargetkan draf proposal tanda tangan digital pascakuantum pada akhir Januari 2027</td></tr>
+<tr><td>BNB Chain</td><td>Mempersiapkan pengujian teknologi terkait</td></tr>
+<tr><td>Solana</td><td>Menargetkan opsi perlindungan aset berbasis kriptografi pascakuantum pada akhir kuartal I 2027</td></tr>
+<tr><td>Hyperliquid</td><td>Menjadikan transisi pascakuantum salah satu prioritas pengembangan</td></tr>
+</tbody></table></div>
+
+<div class="note"><b>Checklist quantum readiness versi William:</b> pahami metode penyimpanan aset (exchange atau self-custody), perbarui software wallet, hindari memakai ulang alamat dompet kalau self-custody, ikuti perkembangan keamanan blockchain, dan jangan pakai dana pinjaman.</div>
+<p style="font-size:11px;color:var(--t3);margin-top:10px">Ringkasan ini disusun dari pernyataan publik William Sutanto di <a href="https://www.antaranews.com/berita/5902823/indodax-soroti-kesiapan-industri-kripto-pada-dampak-komputasi-kuantum" target="_blank" rel="noopener" style="color:var(--gold)">Antara</a> dan <a href="https://www.rctiplus.com/news/detail/sindonews/5532044/bitcoin-nyungsep-ke-usd41-000--indodax-wanti-wanti-risiko-komputer-kuantum" target="_blank" rel="noopener" style="color:var(--gold)">Sindonews</a> (6 Des 2026). Detail yang hanya ada di video bisa berbeda; tonton videonya untuk konteks lengkap.</p>
+<div class="ft">Materi edukasi, bukan saran keuangan. Angka perkiraan dicantumkan dengan kata "sekitar". Status mesin kuantum berdasarkan publikasi hingga pertengahan 2026; kondisi pasar per Desember 2026. Cek sumber primer untuk kabar terbaru.</div>
 </section>
 
 </div>
@@ -243,7 +284,7 @@ ol,ul{padding-left:1.3em;color:var(--t2)}li{margin-bottom:6px;max-width:72ch}
 {
 const $=id=>document.getElementById(id);
 const SUP='⁰¹²³⁴⁵⁶⁷⁸⁹';const sup=n=>String(n).split('').map(c=>SUP[c]).join('');
-document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>$(b.dataset.go).scrollIntoView()));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();$(b.dataset.go).scrollIntoView();}));
 
 /* ---- Mitos ---- */
 const MY=[
