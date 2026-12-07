@@ -701,7 +701,7 @@ function updateUI(){
   document.getElementById('val-now').textContent='Rp'+fmt(valNow);
   document.getElementById('val-now').style.color=pnl>=0?'var(--green)':'var(--red)';
   document.getElementById('val-now-sub').textContent='@ Rp'+fmt(idr)+'/SPX';
-  document.getElementById('pnl-val').textContent=(pnl>=0?'+':'')+'Rp'+fmt(Math.abs(pnl));
+  document.getElementById('pnl-val').textContent=(pnl>=0?'+':'−')+'Rp'+fmt(Math.abs(pnl));
   document.getElementById('pnl-val').style.color=pnl>=0?'var(--green)':'var(--red)';
   document.getElementById('pnl-pct').textContent=fmtPct(pnlPct)+' dari modal';
   document.getElementById('pnl-pct').style.color=pnl>=0?'var(--green)':'var(--red)';
@@ -891,7 +891,7 @@ function renderProjCards(sn){
       <div class="pj-lbl">${m.label} · ${m.desc}</div>
       <div class="pj-idr" style="color:${acol}">Rp${fmt(pv)}</div>
       <div class="pj-usd">@ $${m.usd.toFixed(2)} · Rp${fmt(idr)}</div>
-      <div class="pj-pnl" style="color:${acol}">${isP?'+':''}Rp${fmt(Math.abs(pl))} (${fmtPct(plPct)})</div>
+      <div class="pj-pnl" style="color:${acol}">${isP?'+':'−'}Rp${fmt(Math.abs(pl))} (${fmtPct(plPct)})</div>
       <div class="pj-note">${isP?'✓ PROFIT':'✗ MASIH LOSS'}</div>
     </div>`;
   }).join('');
@@ -916,7 +916,7 @@ function renderTargetCards(){
       <div class="pj-lbl">${t.label}</div>
       <div class="pj-idr" style="color:${acol}">Rp${fmt(pv)}</div>
       <div class="pj-usd">@ $${t.usd.toFixed(2)} · Rp${fmt(idr)}</div>
-      <div class="pj-pnl" style="color:${acol}">${isP?'+':''}Rp${fmt(Math.abs(pl))} (${fmtPct(plPct)})</div>
+      <div class="pj-pnl" style="color:${acol}">${isP?'+':'−'}Rp${fmt(Math.abs(pl))} (${fmtPct(plPct)})</div>
       <div class="pj-note">${t.note}</div>
     </div>`;
   }).join('');
