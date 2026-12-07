@@ -92,6 +92,9 @@ ol,ul{padding-left:1.3em;color:var(--t2)}li{margin-bottom:6px;max-width:72ch}
 
 <nav class="nav" aria-label="Bagian">
  <button class="btn" data-go="s101">1 · Bitcoin 101</button>
+ <button class="btn" data-go="s1a">1a · SHA-256</button>
+ <button class="btn" data-go="s1b">1b · Blok &amp; Merkle</button>
+ <button class="btn" data-go="s1c">1c · Tanda tangan ECDSA</button>
  <button class="btn" data-go="skey">2 · Ruang kunci</button>
  <button class="btn" data-go="sshor">3 · Demo Shor</button>
  <button class="btn" data-go="smine">4 · Mining &amp; Grover</button>
@@ -114,6 +117,88 @@ ol,ul{padding-left:1.3em;color:var(--t2)}li{margin-bottom:6px;max-width:72ch}
 </div>
 <div class="note"><b>Intinya:</b> keamanan koinmu ada di <b>kunci privat</b> (kriptografi), bukan di siapa yang menambang. Karena itu ancaman kuantum yang serius adalah yang menyerang kunci, yaitu Shor.</div>
 </section>
+
+<section id="s1a">
+<div class="sec">1a · Di balik layar: SHA-256</div>
+<h2>SHA-256 menggiling data <em>blok demi blok</em></h2>
+<p>Hampir semua bagian Bitcoin memakai fungsi hash <b>SHA-256</b>: ID transaksi, hash blok, proof-of-work, sampai alamat. Fungsi hash mengubah data sepanjang apa pun menjadi 256 bit (64 karakter hex) yang tampak acak. Cara SHA-256 memproses data disebut konstruksi <b>Merkle–Damgård</b>.</p>
+<div class="fig" id="mdfig" style="min-height:220px"><svg id="mdsvg" role="img" aria-label="Diagram Merkle-Damgård: IV masuk fungsi kompresi bersama blok pesan, hasilnya berantai sampai hash akhir"></svg></div>
+<div class="panel tl" style="margin-top:14px">
+ <div class="tr"><b>1 · Padding</b><span>Pesan ditambah bit <b>1</b>, lalu angka nol, lalu panjang pesan asli (64 bit) di ujungnya, sampai panjang totalnya kelipatan 512 bit (64 byte).</span></div>
+ <div class="tr"><b>2 · Potong blok</b><span>Data yang sudah di-padding dipotong jadi blok-blok 512 bit: M₁, M₂, M₃, …</span></div>
+ <div class="tr"><b>3 · Kompresi berantai</b><span>Mulai dari nilai awal tetap (<b>IV</b>, 8 angka 32-bit). Fungsi kompresi <b>f</b> mengaduk state bersama satu blok selama 64 ronde, hasilnya (H₁) jadi input untuk blok berikutnya. Begitu terus seperti rantai.</span></div>
+ <div class="tr"><b>4 · Hasil</b><span>State setelah blok terakhir adalah hash-nya. Ubah satu bit di blok mana pun, semua state sesudahnya ikut berubah total.</span></div>
+</div>
+<h3 style="margin-top:1.6rem">Coba sendiri: lihat rantainya</h3>
+<div class="two">
+ <div class="panel">
+  <label for="shin">Pesan</label>
+  <textarea id="shin" rows="3" style="width:100%;font:16px 'DM Mono',monospace;padding:8px;border:1px solid var(--b2);border-radius:2px;background:var(--bg);color:var(--t)">Bitcoin: A Peer-to-Peer Electronic Cash System</textarea>
+  <div class="row"><button class="btn" id="shflip">Ubah 1 huruf</button><button class="btn" id="shreset">Kembalikan</button></div>
+  <div id="shmeta" style="font-size:12px;color:var(--t2)"></div>
+ </div>
+ <div class="panel"><div id="shchain" class="keys" style="white-space:normal;overflow-wrap:anywhere"></div></div>
+</div>
+<div class="cards" style="margin-top:14px">
+ <div class="c" style="--bar:var(--gold)"><div class="l">Efek longsor</div><div class="v gd" id="shaval">—</div><div class="s" id="shavals">bit berubah dibanding pesan awal. Idealnya sekitar setengah dari 256.</div></div>
+ <div class="c"><div class="l">Kenapa Bitcoin hash dua kali?</div><div class="v">SHA-256d</div><div class="s">Merkle–Damgård punya kelemahan <i>length extension</i>: dari hash(pesan) orang bisa menghitung hash(pesan + tambahan) tanpa tahu pesannya. Hash ulang SHA-256(SHA-256(x)) menutup celah itu.</div></div>
+ <div class="c"><div class="l">Dan kuantum?</div><div class="v">Tetap aman</div><div class="s">Grover hanya memotong kekuatan hash dari 256 ke sekitar 128 bit. Itu masih jauh di luar jangkauan, berbeda dengan tanda tangan yang dipatahkan Shor.</div></div>
+</div>
+</section>
+
+<section id="s1b">
+<div class="sec">1b · Anatomi blok &amp; Merkle tree</div>
+<h2>Satu blok = <em>80 byte</em> header + daftar transaksi</h2>
+<p>Yang di-hash miner bukan seluruh blok, cuma header 80 byte ini. Contohnya blok pertama Bitcoin (genesis, 3 Januari 2009). Tekan tombol untuk menghitung hash-nya langsung di browser.</p>
+<div class="scroll"><table>
+<thead><tr><th>Field</th><th class="n">Byte</th><th>Isi di blok genesis</th><th>Fungsi</th></tr></thead>
+<tbody id="gentb"></tbody></table></div>
+<div class="row"><button class="btn on" id="genbtn">Hitung SHA-256d header genesis</button></div>
+<div class="out" id="genout" style="overflow-wrap:anywhere"></div>
+
+<h3 style="margin-top:1.4rem">Merkle tree: sidik jari semua transaksi</h3>
+<p>Nama mirip, beda barang: <b>Merkle tree</b> menggabungkan hash transaksi berpasangan sampai tersisa satu, yaitu <b>Merkle root</b> di header. Ubah satu transaksi, root berubah, hash blok berubah, dan proof-of-work-nya batal. Ini yang membuat riwayat tidak bisa diedit diam-diam.</p>
+<div class="panel">
+ <div id="mkin" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px"></div>
+ <div id="mktree" style="margin-top:14px"></div>
+</div>
+<p style="font-size:11px;color:var(--t3);margin-top:6px">Disederhanakan: transaksi ditulis sebagai teks dan hash ditampilkan 10 karakter awal. Bitcoin asli meng-hash data transaksi biner dengan SHA-256d.</p>
+</section>
+
+<section id="s1c">
+<div class="sec">1c · Tanda tangan digital ECDSA</div>
+<h2>Membuktikan "ini milikku" <em>tanpa membuka kunci</em></h2>
+<p>Bitcoin memakai kurva eliptik <b>secp256k1</b>. Kunci privat <b>d</b> adalah angka acak, kunci publik <b>Q = d·G</b>. Tanda tangan ECDSA membuktikan pengirim tahu d, untuk transaksi yang persis itu.</p>
+<div class="two">
+ <div class="panel tl">
+  <div class="tr"><b>1 · Hash transaksi</b><span>z = SHA-256d(transaksi). Mengubah satu satoshi atau satu alamat mengubah z total.</span></div>
+  <div class="tr"><b>2 · Nonce rahasia</b><span>Pilih angka acak sekali pakai <b>k</b>, lalu R = k·G dan <b>r</b> = koordinat x dari R. Wallet modern membuat k secara deterministik (RFC 6979).</span></div>
+  <div class="tr"><b>3 · Tanda tangan</b><span><b>s</b> = k⁻¹ · (z + r·d) mod n. Tanda tangannya adalah pasangan <b>(r, s)</b>, dikirim bersama kunci publik.</span></div>
+  <div class="tr"><b>4 · Verifikasi oleh semua node</b><span>w = s⁻¹, u₁ = z·w, u₂ = r·w, lalu X = u₁·G + u₂·Q. Sah kalau koordinat x dari X sama dengan r. Node tidak pernah melihat d.</span></div>
+ </div>
+ <div class="panel">
+  <h3>Coba di kurva mainan (mod 43)</h3>
+  <p style="font-size:12px">Kurva yang sama dengan demo Shor di bagian 3, ukuran grup n = 37.</p>
+  <label for="ecd">Kunci privat d: <b id="ecdl"></b></label>
+  <input id="ecd" type="range" min="1" max="36" value="7">
+  <label for="ecm">Transaksi</label>
+  <input id="ecm" value="kirim 0,5 BTC ke Budi" style="width:100%;font:16px 'DM Mono',monospace;padding:8px;border:1px solid var(--b2);border-radius:2px;background:var(--bg);color:var(--t)">
+  <div class="row"><button class="btn on" id="ecsign">Tanda tangani</button></div>
+  <div class="out" id="ecsout"></div>
+  <label for="ecv">Transaksi yang diterima node (coba ubah)</label>
+  <input id="ecv" style="width:100%;font:16px 'DM Mono',monospace;padding:8px;border:1px solid var(--b2);border-radius:2px;background:var(--bg);color:var(--t)">
+  <div class="row"><button class="btn" id="ecverify">Verifikasi</button></div>
+  <div class="out" id="ecvout"></div>
+ </div>
+</div>
+<div class="cards" style="margin-top:14px">
+ <div class="c" style="--bar:var(--red)"><div class="l">Nonce tidak boleh dipakai ulang</div><div class="v neg">k bocor = d bocor</div><div class="s">Dua tanda tangan dengan k yang sama memberi dua persamaan dengan dua tebakan, sehingga d bisa dihitung. Ini yang membobol kunci PlayStation 3 tahun 2010.</div></div>
+ <div class="c" style="--bar:var(--bl)"><div class="l">Taproot (2021)</div><div class="v" style="color:var(--bl)">Schnorr</div><div class="s">Alamat Taproot memakai tanda tangan Schnorr (BIP-340) di kurva yang sama. Lebih ringkas dan bisa digabung, tapi sama-sama rentan Shor.</div></div>
+ <div class="c" style="--bar:var(--red)"><div class="l">Hubungannya dengan kuantum</div><div class="v neg">Q → d</div><div class="s">Keamanan ECDSA bergantung pada sulitnya menghitung d dari Q. Itulah yang dipecahkan Shor di bagian 3.</div></div>
+</div>
+<p style="font-size:11px;color:var(--t3);margin-top:8px">Mainan: z dihitung dari SHA-256d lalu dipotong ke mod 37, jadi kira-kira 1 dari 37 perubahan bisa kebetulan lolos. Di Bitcoin asli n ≈ 2²⁵⁶, peluang itu praktis nol.</p>
+</section>
+
 
 <section id="skey">
 <div class="sec">2 · Ruang kunci</div>
@@ -425,6 +510,122 @@ $('brute').addEventListener('click',()=>{
 });
 $('gv').textContent=fmt(G);
 newKey();
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---- SHA-256 dengan state antara (Merkle–Damgård) ---- */
+const SHK=[],SHIV=[];{let n=0,c=2;const fr=x=>((x-Math.floor(x))*4294967296)>>>0;while(n<64){let pr=true;for(let i=2;i*i<=c;i++)if(c%i===0){pr=false;break;}if(pr){if(n<8)SHIV[n]=fr(Math.pow(c,1/2));SHK[n]=fr(Math.pow(c,1/3));n++;}c++;}}
+function shaBlocks(bytes){
+ const ml=bytes.length,total=Math.ceil((ml+9)/64)*64,buf=new Uint8Array(total);
+ buf.set(bytes);buf[ml]=0x80;const bits=ml*8,dv=new DataView(buf.buffer);
+ dv.setUint32(total-8,Math.floor(bits/4294967296));dv.setUint32(total-4,bits>>>0);
+ let H=SHIV.slice();const states=[H.slice()],W=new Array(64),rr=(x,n)=>(x>>>n)|(x<<(32-n));
+ for(let o=0;o<total;o+=64){
+  for(let i=0;i<16;i++)W[i]=dv.getUint32(o+i*4);
+  for(let i=16;i<64;i++){const a=W[i-15],b=W[i-2];W[i]=(W[i-16]+(rr(a,7)^rr(a,18)^(a>>>3))+W[i-7]+(rr(b,17)^rr(b,19)^(b>>>10)))>>>0;}
+  let [a,b,c,d,e,f,g,h]=H;
+  for(let i=0;i<64;i++){const t1=(h+(rr(e,6)^rr(e,11)^rr(e,25))+((e&f)^(~e&g))+SHK[i]+W[i])>>>0,t2=((rr(a,2)^rr(a,13)^rr(a,22))+((a&b)^(a&c)^(b&c)))>>>0;h=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=b;b=a;a=(t1+t2)>>>0;}
+  H=[a,b,c,d,e,f,g,h].map((v,i)=>(v+H[i])>>>0);states.push(H.slice());
+ }
+ return {total,states};
+}
+const wordsHex=ws=>ws.map(w=>w.toString(16).padStart(8,'0')).join('');
+const hexBytes=h=>{const u=new Uint8Array(h.length/2);for(let i=0;i<u.length;i++)u[i]=parseInt(h.substr(i*2,2),16);return u};
+const sha256=bytes=>hexBytes(wordsHex(shaBlocks(bytes).states.slice(-1)[0]));
+const sha256d=bytes=>sha256(sha256(bytes));
+const toHex=u=>[...u].map(x=>x.toString(16).padStart(2,'0')).join('');
+const enc=s=>new TextEncoder().encode(s);
+window.__sha256hex=s=>toHex(sha256(enc(s)));
+
+const mds=$('mdsvg');
+function drawMD(){
+ const W=mds.clientWidth,H=mds.clientHeight;if(!W)return;let g='';
+ const nodes=['IV','H₁','H₂','hash'],vert=W<560;
+ if(!vert){
+  const n=nodes.length,gap=(W-80)/(n-1),y=H*.62,bx=i=>40+i*gap;
+  for(let i=0;i<n;i++){const last=i===n-1;
+   g+=`<rect x="${bx(i)-30}" y="${y-18}" width="60" height="36" rx="3" fill="${last?C.gold:'#fff'}" stroke="${C.ink}"/><text x="${bx(i)}" y="${y+5}" text-anchor="middle" fill="${last?'#fff':C.ink}" font-weight="500">${nodes[i]}</text>`;
+   if(i<n-1){const fx=(bx(i)+bx(i+1))/2;
+    g+=`<line x1="${bx(i)+30}" y1="${y}" x2="${fx-22}" y2="${y}" stroke="${C.ink}" marker-end="url(#ar)"/><line x1="${fx+22}" y1="${y}" x2="${bx(i+1)-32}" y2="${y}" stroke="${C.ink}" marker-end="url(#ar)"/>`;
+    g+=`<circle cx="${fx}" cy="${y}" r="21" fill="${C.ink}"/><text x="${fx}" y="${y+5}" text-anchor="middle" fill="#fff" style="stroke:none">f</text>`;
+    g+=`<rect x="${fx-24}" y="${y-92}" width="48" height="30" rx="3" fill="#f5f4f0" stroke="${C.gold}"/><text x="${fx}" y="${y-72}" text-anchor="middle" fill="${C.ink}">M${'₁₂₃'[i]}</text><line x1="${fx}" y1="${y-62}" x2="${fx}" y2="${y-24}" stroke="${C.gold}" marker-end="url(#ar2)"/>`;}}
+  g+=`<text x="${40}" y="${H*.62+44}" fill="${C.dim}">nilai awal tetap</text><text x="${W-40}" y="${H*.62+44}" fill="${C.dim}" text-anchor="end">256 bit</text>`;
+ }else{
+  const n=nodes.length,gap=(H-50)/(n-1),x=W*.36,by=i=>25+i*gap;
+  for(let i=0;i<n;i++){const last=i===n-1;
+   g+=`<rect x="${x-30}" y="${by(i)-16}" width="60" height="32" rx="3" fill="${last?C.gold:'#fff'}" stroke="${C.ink}"/><text x="${x}" y="${by(i)+5}" text-anchor="middle" fill="${last?'#fff':C.ink}" font-weight="500">${nodes[i]}</text>`;
+   if(i<n-1){const fy=(by(i)+by(i+1))/2;
+    g+=`<line x1="${x}" y1="${by(i)+16}" x2="${x}" y2="${fy-19}" stroke="${C.ink}" marker-end="url(#ar)"/><line x1="${x}" y1="${fy+19}" x2="${x}" y2="${by(i+1)-18}" stroke="${C.ink}" marker-end="url(#ar)"/>`;
+    g+=`<circle cx="${x}" cy="${fy}" r="17" fill="${C.ink}"/><text x="${x}" y="${fy+5}" text-anchor="middle" fill="#fff" style="stroke:none">f</text>`;
+    g+=`<rect x="${x+60}" y="${fy-14}" width="44" height="28" rx="3" fill="#f5f4f0" stroke="${C.gold}"/><text x="${x+82}" y="${fy+5}" text-anchor="middle" fill="${C.ink}">M${'₁₂₃'[i]}</text><line x1="${x+58}" y1="${fy}" x2="${x+20}" y2="${fy}" stroke="${C.gold}" marker-end="url(#ar2)"/>`;}}
+ }
+ mds.innerHTML=`<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="${C.ink}"/></marker><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="${C.gold}"/></marker></defs>`+g;
+}
+$('mdfig').style.minHeight=innerWidth<560?'330px':'220px';
+const ro3=new ResizeObserver(drawMD);ro3.observe(mds);
+
+const SH0=$('shin').value;let shBase=null;
+function bitDiff(a,b){let n=0;for(let i=0;i<a.length;i++){let x=a[i]^b[i];while(x){n+=x&1;x>>=1;}}return n}
+function renderSha(){
+ const bytes=enc($('shin').value),r=shaBlocks(bytes),fin=hexBytes(wordsHex(r.states[r.states.length-1]));
+ $('shmeta').innerHTML=`${bytes.length} byte → setelah padding ${r.total} byte = <b>${r.total/64} blok</b> 512 bit`;
+ $('shchain').innerHTML=r.states.map((st,i)=>`<div><span style="width:3.4em">${i===0?'IV':'H'+i}</span>${wordsHex(st)}</div>`).join('')+
+  `<div style="margin-top:8px"><span style="width:3.4em">256d</span><b style="color:var(--gold)">${toHex(sha256(fin))}</b></div><div style="font-size:11px;color:var(--t3)">Baris terakhir H = SHA-256. "256d" = di-hash sekali lagi, seperti di Bitcoin.</div>`;
+ if(!shBase)shBase=fin;
+ const d=bitDiff(shBase,fin);$('shaval').textContent=d===0?'0 bit':`${d} dari 256 bit`;
+}
+$('shin').addEventListener('input',renderSha);
+$('shflip').addEventListener('click',()=>{const v=$('shin').value||'a';const i=Math.floor(Math.random()*v.length);const ch=String.fromCharCode(v.charCodeAt(i)^1);$('shin').value=v.slice(0,i)+ch+v.slice(i+1);renderSha();});
+$('shreset').addEventListener('click',()=>{$('shin').value=SH0;renderSha();});
+renderSha();
+
+/* ---- Header genesis ---- */
+const GEN=[['Versi',4,'01000000','Aturan blok yang dipakai'],['Hash blok sebelumnya',32,'0'.repeat(64),'Mengikat ke blok sebelumnya (genesis tidak punya, jadi nol)'],
+ ['Merkle root',32,'3ba3edfd7a7b12b27ac72c3e67768f617fc81bc3888a51323a9fb8aa4b1e5e4a','Sidik jari semua transaksi di blok'],['Waktu',4,'29ab5f49','3 Jan 2009 18:15:05 UTC'],
+ ['Target (bits)',4,'ffff001d','Seberapa kecil hash harus jadi'],['Nonce',4,'1dac2b7c','Angka yang ditebak-tebak miner']];
+$('gentb').innerHTML=GEN.map(g=>`<tr><td>${g[0]}</td><td class="n">${g[1]}</td><td style="overflow-wrap:anywhere;font-size:11px;max-width:24ch">${g[2]}</td><td style="color:var(--t2)">${g[3]}</td></tr>`).join('');
+$('genbtn').addEventListener('click',()=>{
+ const h=toHex(sha256d(hexBytes(GEN.map(g=>g[2]).join('')))).match(/../g).reverse().join('');
+ $('genout').innerHTML=`Hash blok (dibalik ke urutan tampilan): <b style="color:var(--gold)">${h}</b><br>${h==='000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f'?'✓ Sama dengan hash blok #0 di blockchain. Perhatikan nol di depannya: itu bukti kerja (proof-of-work).':'✗ Tidak cocok'}`;
+});
+
+/* ---- Merkle tree ---- */
+const MK=['Andi → Budi 0,5 BTC','Citra → Dewi 0,1 BTC','Eka → Fajar 2 BTC','Gina → Hadi 0,03 BTC'];
+$('mkin').innerHTML=MK.map((t,i)=>`<label>Transaksi ${i+1}<input data-mk="${i}" value="${esc(t)}" style="width:100%;font:16px 'DM Mono',monospace;padding:7px;border:1px solid var(--b2);border-radius:2px;background:var(--bg);color:var(--t)"></label>`).join('');
+let mkRoot0=null;
+function renderMerkle(){
+ const tx=[...document.querySelectorAll('[data-mk]')].map(e=>sha256d(enc(e.value)));
+ const cat=(a,b)=>{const u=new Uint8Array(64);u.set(a);u.set(b,32);return sha256d(u)};
+ const l1=[cat(tx[0],tx[1]),cat(tx[2],tx[3])],root=cat(l1[0],l1[1]),rh=toHex(root);
+ if(!mkRoot0)mkRoot0=rh;const ch=rh!==mkRoot0;
+ const box=(h,lbl,hi)=>`<div style="border:1px solid ${hi?'var(--gold)':'var(--b)'};background:${hi?'var(--gd)':'var(--bg)'};border-radius:3px;padding:6px 8px;text-align:center;font-size:12px"><div style="color:var(--t3);font-size:11px">${lbl}</div>${toHex(h).slice(0,10)}…</div>`;
+ const row=(items,cols)=>`<div style="display:grid;grid-template-columns:repeat(${cols},minmax(0,1fr));gap:8px;margin-bottom:8px">${items}</div>`;
+ $('mktree').innerHTML=row(box(root,'Merkle root → masuk header',true),1)+row(box(l1[0],'hash(1+2)')+box(l1[1],'hash(3+4)'),2)+row(tx.map((h,i)=>box(h,'txid '+(i+1))).join(''),4)+
+  `<div class="amsg" style="font-size:12px;color:${ch?'var(--red)':'var(--t2)'}">${ch?'Root berubah. Hash blok ikut berubah dan proof-of-work blok ini jadi tidak sah, jadi seluruh jaringan akan menolaknya.':'Ubah satu huruf di transaksi mana pun dan lihat root-nya.'}</div>`;
+}
+document.querySelectorAll('[data-mk]').forEach(e=>e.addEventListener('input',renderMerkle));
+renderMerkle();
+
+/* ---- ECDSA mainan (kurva mod 43, n = 37) ---- */
+const mulP=(k,Pt)=>{let R=null;for(let i=0;i<md(k,Q_N);i++)R=add(R,Pt);return R};
+const zOf=s=>{const h=sha256d(enc(s));return ((h[0]<<24|h[1]<<16|h[2]<<8|h[3])>>>0)%Q_N};
+let ecSig=null;
+const ecPub=()=>mult[+$('ecd').value];
+function ecLabel(){$('ecdl').textContent=`${$('ecd').value} → kunci publik Q = ${fmt(ecPub())}`;}
+$('ecd').addEventListener('input',()=>{ecLabel();ecSig=null;$('ecsout').textContent='Kunci berubah. Tanda tangani ulang.';$('ecvout').textContent='';});
+$('ecsign').addEventListener('click',()=>{
+ const d=+$('ecd').value,m=$('ecm').value,z=zOf(m);let k,R,r,s;
+ do{k=1+Math.floor(Math.random()*(Q_N-1));R=mult[k];r=md(R[0],Q_N);s=md(inv(k,Q_N)*(z+r*d),Q_N);}while(r===0||s===0);
+ ecSig={r,s};$('ecv').value=m;$('ecvout').textContent='';
+ $('ecsout').innerHTML=`z = SHA-256d(transaksi) mod 37 = <b>${z}</b><br>k = ${k} (acak, dibuang) → R = k·G = ${fmt(R)} → r = <b>${r}</b><br>s = k⁻¹(z + r·d) mod 37 = <b>${s}</b><br>Tanda tangan: <b class="sk">(r, s) = (${r}, ${s})</b>`;
+});
+$('ecverify').addEventListener('click',()=>{
+ if(!ecSig){$('ecvout').textContent='Tanda tangani dulu di atas.';return;}
+ const Q=ecPub(),z=zOf($('ecv').value),w=inv(ecSig.s,Q_N),u1=md(z*w,Q_N),u2=md(ecSig.r*w,Q_N),X=add(mult[u1]||null,mulP(u2,Q));
+ const ok=X&&md(X[0],Q_N)===ecSig.r;
+ $('ecvout').innerHTML=`z = ${z}, w = s⁻¹ = ${w}, u₁ = ${u1}, u₂ = ${u2}<br>X = u₁·G + u₂·Q = ${fmt(X)} → x mod 37 = ${X?md(X[0],Q_N):'—'} vs r = ${ecSig.r}<br><b class="${ok?'pos':'neg'}">${ok?'✓ Sah: transaksi ditandatangani pemilik kunci Q':'✗ Ditolak: tanda tangan tidak cocok dengan transaksi ini'}</b>`;
+});
+ecLabel();
+
 }
 </script>
 </body></html>
