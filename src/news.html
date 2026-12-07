@@ -103,7 +103,7 @@ input[type=search]:focus{outline:none;border-color:var(--gold2)}
   <div class="chips" id="chips"></div>
   <div class="list" id="list"><div class="empty">memuat berita…</div></div>
   <button class="more" id="more" style="display:none">tampilkan lebih banyak</button>
-  <div class="foot">Diperbarui otomatis tiap ±20 menit dari RSS (GitHub Action). Harga dari CoinGecko. Label PENTING = kata kunci peristiwa besar (hack, ETF, SEC, Fed, listing, dll) atau dibahas ≥3 media. Sentimen bull/bear dihitung otomatis dari kata kunci judul, jadi anggap sebagai petunjuk kasar. Bukan saran finansial.</div>
+  <div class="foot">Diperbarui otomatis tiap ±20 menit. Label PENTING = kata kunci peristiwa besar (hack, ETF, SEC, Fed, listing, dll) atau dibahas ≥3 media. Sentimen bull/bear dihitung otomatis dari kata kunci judul, jadi anggap sebagai petunjuk kasar. Bukan saran finansial.</div>
 </main>
 <aside class="side">
   <section>
@@ -211,7 +211,7 @@ async function load(force){
     D=await r.json();
     trend();render();side();stamp();
   }catch(e){
-    if(!D)$('#list').innerHTML=`<div class="empty">Gagal ambil data berita (${esc(e.message)}).<br>Kalau baru dipasang, tunggu GitHub Action "News feed" jalan dulu.</div>`;
+    if(!D)$('#list').innerHTML=`<div class="empty">Berita belum bisa dimuat. Coba refresh sebentar lagi.</div>`;
     $('#dot').classList.add('stale');
   }
 }
