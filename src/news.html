@@ -157,7 +157,7 @@ function filtered(){
 function render(){
   if(!D)return;
   const a=filtered(), L=$('#list');
-  if(!a.length){L.innerHTML=`<div class="empty">${D.items.length?'Ga ada berita yang cocok sama filter ini.':'Belum ada data. Feed pertama muncul setelah GitHub Action jalan.'}</div>`;$('#more').style.display='none';return}
+  if(!a.length){L.innerHTML=`<div class="empty">${D.items.length?'Ga ada berita yang cocok sama filter ini.':'Belum ada berita. Coba refresh sebentar lagi.'}</div>`;$('#more').style.display='none';return}
   L.innerHTML=a.slice(0,limit).map(i=>`<div class="it${i.ts>lastSeen&&lastSeen?' new':''}${i.im?' im':''}">
     <div class="tm"><b>${ago(i.ts)}</b>${clock(i.ts)}</div>
     <div><a class="ttl" href="${esc(safeUrl(i.u))}" target="_blank" rel="noopener noreferrer">${esc(i.t)}</a>
