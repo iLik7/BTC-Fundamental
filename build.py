@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bangun index.html (satu file, 5 tab) dari src/*.html.
+"""Bangun index.html (satu file, 6 tab) dari src/*.html.
 Tiap tool jalan di iframe srcdoc sendiri -> CSS/JS/ID tidak bentrok, chart diinisialisasi
 saat tab pertama kali dibuka. Edit file di src/ lalu jalankan: python3 build.py"""
 import json, pathlib
@@ -19,6 +19,7 @@ APPS = {
   'sim':    rd('simulator.html'),
   'spx':    rd('spx.html'),
   'news':   rd('news.html'),
+  'quantum': rd('quantum.html'),
 }
 data = json.dumps(APPS, ensure_ascii=False).replace('</', '<\\/')
 
@@ -47,7 +48,8 @@ iframe{width:100%;height:100%;border:0;background:#fafaf8}
 <button class="t" data-k="matrix">Time Matrix 2027</button>
 <button class="t" data-k="sim">500-Day Simulator</button>
 <button class="t" data-k="spx">SPX Tracker</button>
-<button class="t" data-k="news">News</button></div>
+<button class="t" data-k="news">News</button>
+<button class="t" data-k="quantum">BTC x Quantum Compute</button></div>
 <div id="panes"></div>
 <script>
 const APPS=__DATA__;

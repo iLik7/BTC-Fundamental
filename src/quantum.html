@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BTC x Quantum Compute</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+:root{--bg:#fafaf8;--bg2:#f5f4f0;--b:#e0ddd8;--b2:#d0ccc5;--t:#1a1714;--t2:#6b6560;--t3:#8f8983;--gold:#b8860b;--gd:rgba(184,134,11,.08);--gb:rgba(184,134,11,.25);--red:#8b2020;--rd:rgba(139,32,32,.07);--gr:#1a6b47;--grd:rgba(26,107,71,.07);--bl:#1a3a6b;--sh:0 1px 4px rgba(0,0,0,.06),0 4px 20px rgba(0,0,0,.04)}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--t);font-family:'DM Mono',monospace;font-size:13px;line-height:1.8;overflow-x:clip}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at 10% 0%,rgba(184,134,11,.05),transparent 50%),radial-gradient(ellipse at 90% 100%,rgba(184,134,11,.03),transparent 50%);pointer-events:none}
+.w{max-width:1040px;margin:0 auto;padding:2.3rem 16px 4rem;position:relative}
+.eb{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+h1{font-family:'Cormorant Garamond',serif;font-size:clamp(32px,5vw,44px);font-weight:300;line-height:1.08}
+h1 em,h2 em{font-style:italic;color:var(--gold)}
+h2{font-family:'Cormorant Garamond',serif;font-size:clamp(26px,3.6vw,32px);font-weight:300;line-height:1.15;margin-bottom:6px}
+h3{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:500;line-height:1.2;margin-bottom:4px}
+.sub{font-size:13px;color:var(--t2);margin:10px 0 1.4rem;max-width:72ch}
+p{max-width:72ch;margin-bottom:10px;color:var(--t2)}
+p b,li b{color:var(--t);font-weight:500}
+.sec{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--t3);margin:0 0 12px;display:flex;align-items:center;gap:10px}
+.sec::after{content:'';flex:1;height:1px;background:var(--b)}
+section{padding-top:2.6rem;scroll-margin-top:60px}
+.panel{background:var(--bg);border:1px solid var(--b);border-radius:4px;padding:1.1rem 1.3rem;box-shadow:var(--sh)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:1px;background:var(--b);border:1px solid var(--b);border-radius:4px;overflow:hidden;box-shadow:var(--sh)}
+.c{background:var(--bg);padding:15px 16px;position:relative}
+.c .l{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--t3);margin-bottom:6px}
+.c .v{font-family:'Cormorant Garamond',serif;font-size:24px;line-height:1.1}
+.c .s{font-size:12px;color:var(--t2);margin-top:6px;line-height:1.7}
+.c::after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--bar,var(--b))}
+.pos{color:var(--gr)}.neg{color:var(--red)}.gd{color:var(--gold)}
+.nav{position:sticky;top:0;z-index:5;background:rgba(250,250,248,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--b);margin:1.6rem -16px 0;padding:8px 16px;display:flex;gap:6px;overflow-x:auto;white-space:nowrap}
+.nav button{flex:none}
+.btn{font-family:inherit;font-size:12px;min-height:40px;padding:0 13px;border:1px solid var(--b2);background:transparent;color:var(--t2);border-radius:2px;cursor:pointer}
+.btn:hover{border-color:var(--gold);color:var(--gold)}
+.btn:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.btn.on{background:var(--t);color:var(--bg);border-color:var(--t)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:start}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:820px){.two,.three{grid-template-columns:minmax(0,1fr)}}
+.tl{display:flex;flex-direction:column}
+.tr{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;padding:11px 0;border-bottom:1px solid var(--b)}
+.tr:last-child{border-bottom:none}
+.tr b{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:500;line-height:1.3}
+.tr span{color:var(--t2)}
+@media(max-width:560px){.tr{grid-template-columns:minmax(0,1fr);gap:2px}}
+.note{font-size:12px;color:var(--t2);background:var(--bg2);border-left:2px solid var(--gb);padding:12px 16px;margin-top:1.2rem}
+.note b{color:var(--t)}
+.fig{position:relative;min-height:300px;background:var(--bg2);border:1px solid var(--b);border-radius:4px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:12px 'DM Mono',monospace;paint-order:stroke;stroke:#f5f4f0;stroke-width:4px}
+.sq{position:relative;aspect-ratio:1;background:var(--bg2);border:1px solid var(--b);border-radius:4px;overflow:hidden;max-width:420px}
+.sq>svg{position:absolute;inset:0;width:100%;height:100%}
+.ax{display:flex;justify-content:space-between;color:var(--t3);font-size:11px;max-width:420px}
+.big{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(24px,3.4vw,34px);line-height:1.1;color:var(--gold);overflow-wrap:anywhere;margin:6px 0 10px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;font-variant-numeric:tabular-nums}
+.kv dt{color:var(--t3)}.kv dd{white-space:nowrap}
+.pk{color:var(--red);font-weight:500}.sk{color:var(--bl);font-weight:500}
+label{font-size:12px;color:var(--t2)}
+input[type=range]{width:100%;accent-color:var(--gold);height:40px}
+.out{min-height:3.4em;font-size:12px;color:var(--t)}
+.keys{font-size:12px;line-height:1.75;color:var(--t);overflow-x:auto;white-space:nowrap}
+.keys span{color:var(--t3);display:inline-block;width:3em}
+.pg{font-size:12px;color:var(--t2);overflow-wrap:anywhere;margin-bottom:8px}
+.pg b{color:var(--t);font-weight:500}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--b);text-align:left;vertical-align:top}
+th{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);font-weight:400}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bars{display:flex;flex-direction:column;gap:7px}
+.bar{display:grid;grid-template-columns:110px minmax(0,1fr) 56px;gap:10px;align-items:center;font-size:12px}
+.bar i{display:block;height:12px;background:var(--gold);border-radius:1px}
+.bar .n{text-align:right;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:1px 7px;border-radius:2px}
+.tag.no{background:var(--rd);color:var(--red)}.tag.ok{background:var(--grd);color:var(--gr)}
+ol,ul{padding-left:1.3em;color:var(--t2)}li{margin-bottom:6px;max-width:72ch}
+.ft{margin-top:2.4rem;font-size:11px;color:var(--t3);font-style:italic}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body><div class="w">
+
+<div class="eb">BTC · Quantum Compute · Edukasi</div>
+<h1>Bitcoin vs <em>komputer kuantum</em>: apa yang sebenarnya terancam?</h1>
+<div class="sub">Berita "komputer kuantum bisa bobol Bitcoin" lagi ramai. Halaman ini menjelaskannya pelan-pelan untuk awam, lengkap dengan simulasi yang bisa kamu mainkan sendiri. Jawaban singkatnya ada di empat kartu ini.</div>
+
+<div class="cards">
+ <div class="c" style="--bar:var(--gr)"><div class="l">Hari ini</div><div class="v pos">Dompet masih aman</div><div class="s">Komputer kuantum yang cukup besar untuk membobol kunci Bitcoin belum ada.</div></div>
+ <div class="c" style="--bar:var(--red)"><div class="l">Ancaman nyata</div><div class="v neg">Algoritma Shor</div><div class="s">Kalau mesinnya kelak ada, Shor bisa menurunkan kunci privat dari kunci publik.</div></div>
+ <div class="c" style="--bar:var(--gold)"><div class="l">Hampir tak berpengaruh</div><div class="v gd">Mining &amp; Grover</div><div class="s">Grover cuma mempercepat mining sedikit, masih kalah jauh dari mesin ASIC.</div></div>
+ <div class="c" style="--bar:var(--bl)"><div class="l">Yang bisa kamu lakukan</div><div class="v" style="color:var(--bl)">Jangan pakai ulang alamat</div><div class="s">Dan ikuti upgrade tanda tangan tahan kuantum saat Bitcoin mengadopsinya.</div></div>
+</div>
+
+<nav class="nav" aria-label="Bagian">
+ <button class="btn" data-go="s101">1 · Bitcoin 101</button>
+ <button class="btn" data-go="skey">2 · Ruang kunci</button>
+ <button class="btn" data-go="sshor">3 · Demo Shor</button>
+ <button class="btn" data-go="smine">4 · Mining &amp; Grover</button>
+ <button class="btn" data-go="smyth">5 · Mitos vs fakta</button>
+ <button class="btn" data-go="sdo">6 · Yang perlu kamu lakukan</button>
+</nav>
+
+<section id="s101">
+<div class="sec">1 · Bitcoin 101</div>
+<h2>Enam istilah yang perlu kamu pahami dulu</h2>
+<p>Kalau enam hal ini sudah jelas, semua berita soal kuantum jadi gampang dicerna.</p>
+<div class="panel tl">
+ <div class="tr"><b>Kunci privat</b><span>Angka rahasia yang sangat besar. Siapa pun yang memegangnya bisa memindahkan koinmu. Analogi: <b>kunci brankas</b>. Seed phrase 12/24 kata adalah cara lain menulis angka ini.</span></div>
+ <div class="tr"><b>Kunci publik</b><span>Dihitung dari kunci privat lewat matematika <b>kurva eliptik</b>. Menghitung maju gampang, membaliknya (dari publik ke privat) mustahil untuk komputer biasa.</span></div>
+ <div class="tr"><b>Alamat</b><span>Hash dari kunci publik, yang kamu bagikan untuk menerima BTC. Analogi: <b>nomor rekening</b>. Selama belum pernah dipakai mengirim, kunci publiknya masih tersembunyi di balik hash.</span></div>
+ <div class="tr"><b>Tanda tangan</b><span>Bukti bahwa transaksi dibuat pemilik kunci privat, tanpa membocorkan kuncinya. Mengubah satu angka di transaksi membuat tanda tangannya tidak sah.</span></div>
+ <div class="tr"><b>Mining</b><span>Lomba menebak angka (nonce) supaya hash blok cukup kecil. Pemenang berhak <b>mencatat</b> blok berikutnya dan dapat hadiah, tapi tidak bisa menyentuh koin orang lain.</span></div>
+ <div class="tr"><b>Blockchain</b><span>Buku besar bersama yang disalin ribuan komputer. Blok yang berisi transaksi tanpa tanda tangan sah langsung ditolak semua node.</span></div>
+</div>
+<div class="note"><b>Intinya:</b> keamanan koinmu ada di <b>kunci privat</b> (kriptografi), bukan di siapa yang menambang. Karena itu ancaman kuantum yang serius adalah yang menyerang kunci, yaitu Shor.</div>
+</section>
+
+<section id="skey">
+<div class="sec">2 · Ruang kunci</div>
+<h2>Berapa banyak kemungkinan <em>kunci Bitcoin</em>?</h2>
+<p>Kunci privat adalah angka dari 1 sampai</p>
+<div class="big">115.792.089.237.316.195.423.570.985.008.687.907.852.837.564.279.074.904.382.605.163.141.518.161.494.336</div>
+<p>Kira-kira 1,16 × 10⁷⁷, hampir sebanyak atom di seluruh alam semesta. Penggaris ini logaritmik: tiap garis kecil berarti 10 kali lipat.</p>
+<div class="fig" id="lad"><svg id="ls" role="img" aria-label="Penggaris skala dari 1 sampai 10 pangkat 80"></svg></div>
+<p style="margin-top:8px;font-size:11px;color:var(--t3)">Angka bertanda "sekitar" adalah perkiraan umum; yang penting urutan besarnya.</p>
+
+<h3 style="margin-top:1.6rem">Buka bukunya: 32 kunci per halaman</h3>
+<p>Hanya angka berurutan di ruang kunci, bukan kunci milik siapa pun. Tidak ada alamat atau saldo yang dihitung di sini.</p>
+<div class="two">
+ <div class="panel"><div class="pg" id="pg"></div><div class="keys" id="keys"></div></div>
+ <div class="panel">
+  <div class="row" style="margin-top:0"><button class="btn" id="first">Awal</button><button class="btn" id="prev">‹</button><button class="btn" id="next">›</button><button class="btn" id="last">Akhir</button><button class="btn on" id="rnd">Halaman acak</button></div>
+  <label for="ex">Lompat ke halaman 10<sup id="exl">0</sup></label>
+  <input id="ex" type="range" min="0" max="75" value="0">
+  <div class="tl">
+   <div class="tr" style="grid-template-columns:minmax(0,1fr)"><b id="tp"></b><span>jumlah halaman di buku ini</span></div>
+   <div class="tr" style="grid-template-columns:minmax(0,1fr)"><b id="fp"></b><span>posisi halaman ini. Halaman acak hampir selalu bernomor puluhan digit, karena hampir semua halaman memang ada di sana.</span></div>
+   <div class="tr" style="grid-template-columns:minmax(0,1fr)"><b id="tm"></b><span>waktu membalik semuanya kalau 8 miliar orang masing-masing membalik 1 juta halaman per detik</span></div>
+  </div>
+ </div>
+</div>
+<div class="cards" style="margin-top:18px">
+ <div class="c"><div class="l">Peluang menebak</div><div class="v">≈ lotre 11× beruntun</div><div class="s">Menebak satu kunci tertentu setara menang jackpot 1 : 14 juta sebelas kali berturut-turut.</div></div>
+ <div class="c"><div class="l">Pakai semua mesin mining</div><div class="v" id="bf"></div><div class="s">Di kecepatan seluruh jaringan Bitcoin (sekitar 10²¹ hash/detik). Umur alam semesta sekitar 1,4 × 10¹⁰ tahun.</div></div>
+ <div class="c"><div class="l">Cara klasik terbaik</div><div class="v">≈ 2¹²⁸ langkah</div><div class="s">Pollard rho memotong kerja jadi akar kuadratnya, tetap jauh di luar jangkauan.</div></div>
+</div>
+</section>
+
+<section id="sshor">
+<div class="sec">3 · Demo Shor</div>
+<h2>Shor tidak mencoba satu per satu, ia <em>membaca pola</em></h2>
+<p>Ini kurva eliptik mainan <b>y² = x³ + x + 5 (mod 43)</b> dengan 37 titik, jenis matematika yang sama dengan Bitcoin tapi jauh lebih kecil. Kunci privat = angka rahasia <b class="sk">k</b>, kunci publik = titik <b class="pk">Q = k·G</b>.</p>
+<div class="two">
+ <div class="fig" style="min-height:400px"><svg id="mapsvg" role="img" aria-label="Peta titik kurva dan lompatan G, 2G, 3G"></svg></div>
+ <div class="panel">
+  <dl class="kv"><dt>Titik awal G</dt><dd id="gv" class="sk"></dd><dt>Kunci publik Q</dt><dd id="qv" class="pk"></dd><dt>Kunci privat k</dt><dd id="kv">tersembunyi</dd></dl>
+  <h3 style="margin-top:14px">a · Arah mudah: k → Q</h3>
+  <label for="jr">Lompat j kali dari G: <b id="jl"></b></label>
+  <input id="jr" type="range" min="1" max="36" value="1">
+  <p style="font-size:12px">Tiap lompatan adalah "penjumlahan titik". Hasilnya meloncat ke sana kemari tanpa pola.</p>
+  <h3>b · Arah sulit (komputer biasa)</h3>
+  <div class="row"><button class="btn on" id="brute">Cari k satu per satu</button><button class="btn" id="peek">Intip k</button><button class="btn" id="nk">Kunci baru</button></div>
+  <div class="out" id="bout"></div>
+ </div>
+</div>
+
+<h3 style="margin-top:1.6rem">c · Cara Shor dalam tiga langkah</h3>
+<p>Komputer kuantum menyiapkan <b>semua pasangan (a, b)</b> sekaligus, lalu menghitung f(a,b) = a·G + b·Q. Karena Q = k·G, nilainya sama dengan (a + b·k)·G, jadi tabelnya bergaris miring. Kemiringan garis itulah yang menyimpan k.</p>
+<div class="three">
+ <div><div class="sq"><svg id="pa" viewBox="0 0 37 37" preserveAspectRatio="none" role="img" aria-label="Tabel f(a,b) bergaris miring"></svg></div><div class="ax"><span>a →</span><span>b ↓</span></div>
+  <p style="font-size:12px;margin-top:6px"><b>1. Superposisi.</b> Warna = titik hasil. Tabel ini tidak bisa dibaca langsung: mengukur hanya memberi satu kotak acak.</p></div>
+ <div><div class="sq"><svg id="pb" viewBox="0 0 37 37" preserveAspectRatio="none" role="img" aria-label="Satu garis tersisa setelah pengukuran"></svg></div>
+  <div class="row"><button class="btn" id="mf">Ukur f lagi</button></div>
+  <p style="font-size:12px" id="bnote"></p></div>
+ <div><div class="sq"><svg id="pc" viewBox="0 0 37 37" preserveAspectRatio="none" role="img" aria-label="Puncak setelah transformasi Fourier kuantum"></svg></div><div class="ax"><span>u →</span><span>v ↓</span></div>
+  <div class="row"><button class="btn on" id="muv">Ukur (u, v)</button></div>
+  <div class="out" id="cout"></div></div>
+</div>
+<div class="note">Langkah 2 dan 3 dihitung sungguhan di browser: state kuantum 37×37 amplitudo, lalu transformasi Fourier 2D. Komputer biasa sanggup karena kurvanya mungil. Untuk kurva Bitcoin, mensimulasikannya butuh lebih banyak angka daripada atom di alam semesta, jadi hanya mesin kuantum sungguhan yang bisa.</div>
+<div class="scroll" style="margin-top:1.2rem"><table>
+<thead><tr><th></th><th>Kurva mainan</th><th>Bitcoin (secp256k1)</th></tr></thead>
+<tbody>
+<tr><td>Kemungkinan kunci</td><td>37</td><td>sekitar 10⁷⁷</td></tr>
+<tr><td>Komputer biasa</td><td>maks. 37 percobaan</td><td>sekitar 2¹²⁸ langkah, lebih lama dari umur alam semesta</td></tr>
+<tr><td>Shor</td><td>beberapa kali ukur</td><td>jam sampai hari, tapi butuh ribuan qubit logis (perkiraan riset sekitar 2.000 sampai 2.500), atau ratusan ribu hingga jutaan qubit fisik</td></tr>
+<tr><td>Status</td><td>jalan di browser</td><td>mesin sebesar itu belum ada; perkiraan kebutuhannya terus turun</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="smine">
+<div class="sec">4 · Mining &amp; Grover</div>
+<h2>Kuantum di mining: <em>cuma sedikit lebih cepat</em></h2>
+<div class="two">
+ <div>
+  <p>Peluang sebuah pool menambang blok berikutnya sama dengan <b>porsi hashrate-nya</b>. Ini probabilitas klasik biasa (proses Poisson), bukan fisika kuantum. Contoh dari data 960 blok selama seminggu:</p>
+  <div class="panel bars" id="pools"></div>
+  <p style="font-size:11px;color:var(--t3);margin-top:6px">Snapshot mempool.space, 7 hari sampai 7 Des 2026. Tiga pool teratas sekitar 60%.</p>
+ </div>
+ <div>
+  <p>Algoritma <b>Grover</b> mempercepat pencarian nonce hanya sebesar akar kuadratnya. Kedengarannya besar, tapi tiap langkah kuantum jauh lebih lambat dari satu hash ASIC.</p>
+  <div class="scroll"><table>
+   <thead><tr><th></th><th class="n">Per blok</th></tr></thead>
+   <tbody>
+   <tr><td>Hash klasik (seluruh jaringan)</td><td class="n">≈ 6 × 10²³</td></tr>
+   <tr><td>Iterasi Grover</td><td class="n">≈ 6 × 10¹¹</td></tr>
+   <tr><td>1 mesin kuantum, 1 juta iterasi/detik</td><td class="n">≈ 7 hari</td></tr>
+   <tr><td>1 mesin kuantum, 10 ribu iterasi/detik</td><td class="n">≈ 2 tahun</td></tr>
+   <tr><td>Jaringan Bitcoin sekarang</td><td class="n">≈ 10 menit</td></tr>
+   </tbody></table></div>
+  <p style="font-size:12px;margin-top:8px">Kecepatan mesin kuantum di atas adalah asumsi optimis. Kalaupun suatu saat lebih cepat, difficulty Bitcoin akan otomatis naik.</p>
+ </div>
+</div>
+</section>
+
+<section id="smyth">
+<div class="sec">5 · Mitos vs fakta</div>
+<h2>Yang sering salah kaprah</h2>
+<div class="scroll"><table>
+<thead><tr><th>Klaim</th><th></th><th>Penjelasan</th></tr></thead>
+<tbody id="myths"></tbody></table></div>
+</section>
+
+<section id="sdo">
+<div class="sec">6 · Yang perlu kamu lakukan</div>
+<h2>Langkah praktis, <em>tanpa panik</em></h2>
+<div class="two">
+ <ol>
+  <li><b>Jangan pakai ulang alamat.</b> Wallet modern sudah otomatis membuat alamat baru tiap menerima. Alamat yang belum pernah mengirim menyembunyikan kunci publiknya.</li>
+  <li><b>Simpan seed phrase offline</b> dan jangan pernah mengetiknya di situs atau aplikasi yang tidak kamu kenal. Ancaman nyata hari ini adalah phishing, bukan kuantum.</li>
+  <li><b>Ikuti berita upgrade Bitcoin.</b> Ada usulan alamat tahan kuantum (misalnya BIP-360). Kalau sudah diadopsi, pindahkan koin ke jenis alamat baru itu.</li>
+  <li><b>Curigai "solusi kuantum" yang minta kamu kirim koin</b> atau memasukkan seed phrase. Itu pola penipuan.</li>
+ </ol>
+ <div class="panel">
+  <h3>Siapa yang paling rentan kalau mesinnya ada?</h3>
+  <p style="font-size:12px">Koin yang kunci publiknya sudah terlihat di blockchain: alamat lama jenis P2PK (termasuk koin era Satoshi), alamat yang pernah dipakai mengirim lalu dipakai lagi, dan beberapa jenis alamat Taproot. Perkiraan yang sering dikutip: beberapa juta BTC.</p>
+  <p style="font-size:12px">Koin di alamat yang belum pernah mengirim hanya terlihat hash-nya, jadi jauh lebih aman.</p>
+ </div>
+</div>
+<div class="ft">Materi edukasi, bukan saran keuangan. Angka perkiraan dicantumkan dengan kata "sekitar". Status mesin kuantum berdasarkan publikasi hingga pertengahan 2026; cek sumber primer untuk kabar terbaru.</div>
+</section>
+
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const SUP='⁰¹²³⁴⁵⁶⁷⁸⁹';const sup=n=>String(n).split('').map(c=>SUP[c]).join('');
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>$(b.dataset.go).scrollIntoView()));
+
+/* ---- Mitos ---- */
+const MY=[
+ ['Hacker bisa mencegat transaksi lalu mengalihkannya ke dompet lain',0,'Transaksi sudah ditandatangani pemilik. Mengubah alamat tujuan merusak tanda tangan, dan seluruh jaringan menolaknya.'],
+ ['Miner yang menang blok bisa mengambil koin orang',0,'Miner hanya menyusun urutan transaksi. Memindahkan koin tetap butuh kunci privat pemiliknya.'],
+ ['Serangan 51% bisa menguras dompet siapa saja',0,'Penguasa mayoritas hashrate hanya bisa membatalkan transaksinya sendiri (double-spend) atau menyensor. Modalnya miliaran dolar dan harga BTC akan jatuh.'],
+ ['Komputer kuantum lebih cepat untuk semua hal',0,'Hanya unggul untuk masalah berpola: kriptografi tertentu dan simulasi molekul. Untuk pekerjaan sehari-hari tidak lebih cepat.'],
+ ['Komputer kuantum dibuat untuk satu masalah saja',0,'Mesin universal bisa menjalankan banyak algoritma, mirip CPU. Hanya saja keunggulannya sempit.'],
+ ['Bitcoin sudah dibobol komputer kuantum',0,'Belum. Mesin terbesar yang dipublikasikan masih jauh dari ribuan qubit logis yang dibutuhkan.'],
+ ['Kalau kuantum datang, Bitcoin otomatis tamat',0,'Bitcoin bisa di-upgrade ke tanda tangan tahan kuantum. Tantangannya koordinasi dan waktu migrasi, bukan teknologinya.'],
+ ['Shor benar-benar mengancam kunci kurva eliptik',1,'Benar, ini ancaman jangka panjang yang serius. Itu sebabnya riset dan usulan upgrade sudah berjalan dari sekarang.']
+];
+$('myths').innerHTML=MY.map(m=>`<tr><td style="color:var(--t)">${m[0]}</td><td><span class="tag ${m[1]?'ok':'no'}">${m[1]?'Fakta':'Mitos'}</span></td><td style="color:var(--t2)">${m[2]}</td></tr>`).join('');
+
+/* ---- Pool snapshot ---- */
+const PL=[['AntPool',212],['Foundry USA',203],['F2Pool',167],['ViaBTC',89],['SpiderPool',75],['MARA Pool',68],['Luxor',50],['SECPOOL',38],['OCEAN',35],['Lainnya',23]];
+const PT=PL.reduce((a,b)=>a+b[1],0),PM=PL[0][1];
+$('pools').innerHTML=PL.map(p=>`<div class="bar"><span>${p[0]}</span><i style="width:${(p[1]/PM*100).toFixed(1)}%"></i><span class="n">${(p[1]/PT*100).toFixed(1)}%</span></div>`).join('');
+
+/* ---- Ruang kunci ---- */
+const N=0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141n;
+const PER=32n,MAXK=N-1n,PAGES=(MAXK+PER-1n)/PER;
+const sci=(b,d=2)=>{const s=b.toString();if(s.length<7)return Number(b).toLocaleString('id-ID');return `${s[0]},${s.slice(1,1+d)} × 10${sup(s.length-1)}`;};
+let page=0n;
+function renderBook(){
+ const st=page*PER+1n;let h='';
+ for(let i=0n;i<PER;i++){const k=st+i;if(k>MAXK)break;h+=`<div><span>${Number(i)+1}</span>${k.toString(16).padStart(64,'0')}</div>`;}
+ $('keys').innerHTML=h;
+ $('pg').innerHTML=`Halaman <b>${(page+1n).toLocaleString('id-ID')}</b> dari ${sci(PAGES)}`;
+ $('fp').textContent=`${(Number(page*1000000n/PAGES)/10000).toLocaleString('id-ID',{minimumFractionDigits:4,maximumFractionDigits:4})} %`;
+}
+const go=p=>{page=p<0n?0n:p>=PAGES?PAGES-1n:p;renderBook();};
+const rnd=()=>{const a=new Uint8Array(32);crypto.getRandomValues(a);let x=0n;for(const b of a)x=(x<<8n)|BigInt(b);return x%PAGES;};
+$('first').onclick=()=>go(0n);$('last').onclick=()=>go(PAGES-1n);$('prev').onclick=()=>go(page-1n);$('next').onclick=()=>go(page+1n);$('rnd').onclick=()=>go(rnd());
+$('ex').oninput=e=>{const x=+e.target.value;$('exl').textContent=x;go(10n**BigInt(x)-1n);};
+const yr=31557600n;
+$('tp').textContent=sci(PAGES);
+$('tm').textContent=`${sci(PAGES/(8000000000n*1000000n)/yr)} tahun`;
+$('bf').textContent=`${sci(N/(10n**21n)/yr)} tahun`;
+renderBook();
+
+const LM=[
+ {e:0,t:'1',d:'satu kunci'},{e:6.9,t:'piksel layar 4K',d:'sekitar 8,3 juta'},{e:9.9,t:'manusia di Bumi',d:'sekitar 8 miliar'},
+ {e:18.9,t:'butir pasir di Bumi',d:'sekitar 10¹⁹'},{e:24,t:'bintang di alam semesta',d:'sekitar 10²⁴'},
+ {e:29,t:'semua hash Bitcoin sejak 2009',d:'sekitar 10²⁹'},{e:50.1,t:'atom di planet Bumi',d:'sekitar 10⁵⁰'},
+ {e:77.06,t:'kunci Bitcoin',d:'1,16 × 10⁷⁷',key:1},{e:80,t:'atom di alam semesta',d:'sekitar 10⁸⁰'}];
+const C={ink:'#1a1714',dim:'#8f8983',gold:'#b8860b',red:'#8b2020',bl:'#1a3a6b',line:'#d0ccc5'};
+const ls=$('ls');
+function drawLadder(){
+ const W=ls.clientWidth,H=ls.clientHeight;if(!W)return;let g='';
+ if(W>=600){
+  const m=40,x=e=>m+(W-2*m)*e/82,y=H*.55;
+  g+=`<rect x="${m}" y="${y-4}" width="${x(77.06)-m}" height="8" fill="${C.gold}" fill-opacity=".15"/>`;
+  g+=`<line x1="${m}" y1="${y}" x2="${W-m}" y2="${y}" stroke="${C.ink}"/>`;
+  for(let e=0;e<=82;e++)g+=`<line x1="${x(e)}" y1="${y-(e%10?3:7)}" x2="${x(e)}" y2="${y+(e%10?3:7)}" stroke="${C.ink}" stroke-opacity="${e%10?.3:.9}"/>`;
+  for(let e=0;e<=80;e+=10)g+=`<text x="${x(e)}" y="${y+26}" fill="${C.dim}" text-anchor="middle">10${sup(e)}</text>`;
+  LM.forEach((o,i)=>{const up=i%2===0,ty=up?y-40-(i%4===0?46:0):y+56+(i%4===1?46:0),col=o.key?C.red:C.ink,anc=o.e>70?'end':o.e<4?'start':'middle';
+   g+=`<line x1="${x(o.e)}" y1="${y}" x2="${x(o.e)}" y2="${up?ty+8:ty-26}" stroke="${o.key?C.red:C.gold}" stroke-opacity=".7"/>`;
+   g+=`<circle cx="${x(o.e)}" cy="${y}" r="${o.key?6:3.5}" fill="${o.key?C.red:C.gold}"/>`;
+   g+=`<text x="${x(o.e)}" y="${ty-8}" fill="${col}" font-weight="500" text-anchor="${anc}">${o.t}</text><text x="${x(o.e)}" y="${ty+8}" fill="${C.dim}" text-anchor="${anc}">${o.d}</text>`;});
+ }else{
+  const m=24,yv=e=>m+(H-2*m)*e/82,x0=52;
+  g+=`<line x1="${x0}" y1="${m}" x2="${x0}" y2="${H-m}" stroke="${C.ink}"/>`;
+  for(let e=0;e<=80;e+=10)g+=`<text x="${x0-12}" y="${yv(e)+4}" fill="${C.dim}" text-anchor="end">10${sup(e)}</text><line x1="${x0-5}" y1="${yv(e)}" x2="${x0+5}" y2="${yv(e)}" stroke="${C.ink}"/>`;
+  let last=-99;
+  LM.forEach(o=>{const ty=Math.max(yv(o.e),last+34);last=ty;
+   g+=`<circle cx="${x0}" cy="${yv(o.e)}" r="${o.key?6:3.5}" fill="${o.key?C.red:C.gold}"/><line x1="${x0}" y1="${yv(o.e)}" x2="${x0+20}" y2="${ty}" stroke="${C.gold}" stroke-opacity=".6"/>`;
+   g+=`<text x="${x0+26}" y="${ty}" fill="${o.key?C.red:C.ink}" font-weight="500">${o.t}</text><text x="${x0+26}" y="${ty+15}" fill="${C.dim}">${o.d}</text>`;});
+ }
+ ls.innerHTML=g;
+}
+$('lad').style.minHeight=innerWidth<600?'600px':'300px';
+const ro1=new ResizeObserver(drawLadder);ro1.observe(ls);
+
+/* ---- Kurva mainan + Shor ---- */
+const P=43,A=1,B=5,Q_N=37;
+const md=(x,m)=>((x%m)+m)%m;
+const pw=(b,e,m)=>{let r=1;b=md(b,m);while(e>0){if(e&1)r=r*b%m;b=b*b%m;e>>=1}return r};
+const inv=(x,m)=>pw(x,m-2,m);
+const add=(p,q)=>{if(!p)return q;if(!q)return p;if(p[0]===q[0]&&md(p[1]+q[1],P)===0)return null;
+ const l=(p[0]===q[0]&&p[1]===q[1])?md((3*p[0]*p[0]+A)*inv(2*p[1],P),P):md((q[1]-p[1])*inv(md(q[0]-p[0],P),P),P);
+ const x=md(l*l-p[0]-q[0],P);return [x,md(l*(p[0]-x)-p[1],P)];};
+const pts=[];for(let x=0;x<P;x++)for(let y=0;y<P;y++)if(md(y*y-(x*x*x+A*x+B),P)===0)pts.push([x,y]);
+const G=pts.find(p=>p[1]!==0);
+const mult=[null,G];for(let j=2;j<Q_N;j++)mult.push(add(mult[j-1],G));
+const fmt=p=>p?`(${p[0]}, ${p[1]})`:'O';
+let k=0,Qp=null,j=1,shown=false,timer=0,c=0,prob=[];
+const BOUT='Komputer biasa hanya bisa mencoba j = 1, 2, 3… sampai j·G sama dengan Q.';
+const COUT='QFT mengubah "posisi garis" menjadi "arah garis". Peluang menumpuk di titik-titik v = u·k.';
+function newKey(){k=2+Math.floor(Math.random()*(Q_N-2));Qp=mult[k];shown=false;$('qv').textContent=fmt(Qp);$('kv').textContent='tersembunyi';$('kv').className='';$('bout').textContent=BOUT;$('cout').textContent=COUT;clearInterval(timer);setJ(1);drawA();measureF();}
+function setJ(v){j=v;$('jr').value=v;$('jl').textContent=`${v}·G = ${fmt(mult[v])}${mult[v]+''===Qp+''?' = Q':''}`;drawMap();}
+const ms=$('mapsvg');
+function drawMap(){
+ const W=ms.clientWidth,H=ms.clientHeight;if(!W)return;
+ const m=32,sz=Math.min(W,H)-2*m,ox=(W-sz)/2,oy=(H-sz)/2,sc=sz/(P-1),X=x=>ox+x*sc,Y=y=>oy+(P-1-y)*sc;let g='';
+ for(let t=0;t<P;t+=7){g+=`<line x1="${X(t)}" y1="${oy}" x2="${X(t)}" y2="${oy+sz}" stroke="${C.line}"/><line x1="${ox}" y1="${Y(t)}" x2="${ox+sz}" y2="${Y(t)}" stroke="${C.line}"/>`;
+  if(W>=480||t%14===0)g+=`<text x="${X(t)}" y="${oy+sz+18}" fill="${C.dim}" text-anchor="middle">${t}</text><text x="${ox-8}" y="${Y(t)+4}" fill="${C.dim}" text-anchor="end">${t}</text>`;}
+ for(let i=1;i<j;i++){const a=mult[i],b=mult[i+1];if(!a||!b)continue;const mx=(X(a[0])+X(b[0]))/2,my=(Y(a[1])+Y(b[1]))/2,dx=X(b[0])-X(a[0]),dy=Y(b[1])-Y(a[1]);
+  g+=`<path d="M${X(a[0])},${Y(a[1])} Q${mx-dy*.18},${my+dx*.18} ${X(b[0])},${Y(b[1])}" fill="none" stroke="${C.gold}" stroke-opacity="${.25+.6*i/j}" stroke-width="1.5"/>`;}
+ for(const p of pts){const isQ=p+''===Qp+'',cur=mult[j]&&p+''===mult[j]+'';
+  g+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="${cur?7:isQ?6.5:4}" fill="${isQ?C.red:cur?C.ink:C.bl}" fill-opacity="${isQ||cur?1:.45}"/>`;}
+ const lab=(p,t,col,dy)=>`<text x="${X(p[0])+9}" y="${Y(p[1])+dy}" fill="${col}" font-weight="500">${t}</text>`;
+ g+=lab(G,'G',C.bl,-9)+lab(Qp,'Q',C.red,15);
+ if(mult[j]&&j>1&&mult[j]+''!==Qp+'')g+=lab(mult[j],j+'G',C.ink,-9);
+ ms.innerHTML=g;
+}
+const ro2=new ResizeObserver(drawMap);ro2.observe(ms);
+function cells(fn){let h='';for(let b=0;b<Q_N;b++)for(let a=0;a<Q_N;a++){const f=fn(a,b);if(f)h+=`<rect x="${a}" y="${b}" width="1.02" height="1.02" fill="${f}"/>`;}return h;}
+const hue=m=>`hsl(${Math.round(m*360/Q_N)},48%,58%)`;
+function drawA(){$('pa').innerHTML=cells((a,b)=>hue(md(a+b*k,Q_N)));}
+function measureF(){
+ c=Math.floor(Math.random()*Q_N);
+ $('pb').innerHTML=cells((a,b)=>md(a+b*k,Q_N)===c?hue(c):'#ebe8e2');
+ $('bnote').innerHTML=`<b>2. Ukur f.</b> Hasil: ${fmt(mult[c])}. State runtuh ke 37 pasangan (a, b) di satu garis. Posisinya acak, arahnya selalu sama.`;
+ const src=[];for(let b=0;b<Q_N;b++)src.push([md(c-b*k,Q_N),b]);
+ prob=[];let mx=0;
+ for(let v=0;v<Q_N;v++)for(let u=0;u<Q_N;u++){let re=0,im=0;for(const [a,b] of src){const t=2*Math.PI*md(u*a+v*b,Q_N)/Q_N;re+=Math.cos(t);im+=Math.sin(t);}
+  const p=(re*re+im*im)/(Q_N**3);prob.push(p);if(p>mx)mx=p;}
+ $('pc').innerHTML=cells((u,v)=>{const p=prob[v*Q_N+u]/mx;return p>.01?`rgba(184,134,11,${.3+.7*p})`:'#ebe8e2';});
+}
+function measureUV(){
+ let r=Math.random(),i=0;for(;i<prob.length-1;i++){r-=prob[i];if(r<=0)break;}
+ const u=i%Q_N,v=Math.floor(i/Q_N);
+ if(u===0){$('cout').textContent=`Terukur (u, v) = (0, ${v}). Tidak membawa informasi (peluang 1/37). Ukur lagi.`;return;}
+ const kk=md(v*inv(u,Q_N),Q_N);
+ $('cout').innerHTML=`<b>3. QFT + ukur:</b> (u, v) = (${u}, ${v}).<br>k = v · u⁻¹ mod 37 = ${v} · ${inv(u,Q_N)} mod 37 = <b class="sk">${kk}</b>. Cek: ${kk}·G = ${fmt(mult[kk])} ${mult[kk]+''===Qp+''?'= Q ✓ kunci terbongkar':'≠ Q'}`;
+ $('pc').innerHTML+=`<rect x="${u-.15}" y="${v-.15}" width="1.3" height="1.3" fill="none" stroke="#1a1714" stroke-width=".3"/>`;
+}
+$('jr').addEventListener('input',e=>setJ(+e.target.value));
+$('peek').addEventListener('click',()=>{shown=!shown;$('kv').textContent=shown?k:'tersembunyi';$('kv').className=shown?'sk':'';});
+$('nk').addEventListener('click',newKey);
+$('mf').addEventListener('click',measureF);
+$('muv').addEventListener('click',measureUV);
+$('brute').addEventListener('click',()=>{
+ clearInterval(timer);let t=1;const fast=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const step=()=>{setJ(t);$('bout').textContent=`Mencoba j = ${t}…`;if(mult[t]+''===Qp+''){clearInterval(timer);$('bout').innerHTML=`Ketemu: k = <b class="sk">${t}</b> setelah ${t} percobaan. Mudah karena cuma ada 37 kemungkinan.`;return true;}t++;return false;};
+ if(fast){while(!step());}else timer=setInterval(step,110);
+});
+$('gv').textContent=fmt(G);
+newKey();
+}
+</script>
+</body></html>
