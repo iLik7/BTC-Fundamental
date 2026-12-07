@@ -22,3 +22,9 @@ Data live (OKX/Bybit/Hyperliquid/Binance, CoinGecko, alternative.me) di-fetch da
 ## Tab BTC x Quantum Compute
 - `src/quantum.html` — portal edukasi awam: Bitcoin 101, ruang kunci, demo algoritma Shor di kurva eliptik mainan, mining & Grover, mitos vs fakta. Jalan offline, tanpa API.
 - Tambah materi baru: bikin `<section>` baru di file itu + tombolnya di `<nav class="nav">`.
+
+## Login tab SPX Tracker (Firebase)
+- Tab SPX butuh login. Username + password ditangani Firebase Auth (project `ilik7-43ba3`); username dipetakan ke email internal `username@btcfundamental.invalid`, tidak ada email yang dikirim.
+- Tracker tiap akun disimpan di Firestore `users/{uid}/trackers/{id}`. `firestore.rules` membatasi baca/tulis hanya untuk pemilik akun. Deploy aturan: `firebase deploy --only firestore`.
+- Riset SPX (grafik, skenario, proyeksi) tampil kalau akun punya tracker **SPX6900**, memakai jumlah & harga rata-rata dari tracker itu. Angka porto tidak lagi ditulis di file publik.
+- Konfigurasi web Firebase di `src/spx.html` memang publik; keamanannya ada di Security Rules.

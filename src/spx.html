@@ -102,6 +102,64 @@
 </style>
 </head>
 <body>
+<style>
+  .acc{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:14px;box-shadow:0 1px 3px rgba(20,20,50,0.04)}
+  .acc h2{font-size:18px;font-weight:800;margin-bottom:4px}
+  .acc p{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:10px;max-width:70ch}
+  .acc-row{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}
+  .acc label{display:flex;flex-direction:column;gap:4px;font-family:'Space Mono',monospace;font-size:11px;color:var(--muted)}
+  .acc input,.acc select{font-family:'Space Mono',monospace;font-size:16px;padding:8px 10px;border:1px solid rgba(20,20,50,0.18);border-radius:6px;background:var(--surface);color:var(--text);min-width:0;width:100%}
+  .acc .w1{flex:1 1 160px}.acc .w2{flex:1 1 120px}.acc .w3{flex:0 1 110px}
+  .abtn{font-family:'Space Mono',monospace;font-size:12px;font-weight:700;min-height:40px;padding:0 14px;border-radius:6px;border:1px solid rgba(20,20,50,0.18);background:var(--surface2);color:var(--text);cursor:pointer}
+  .abtn:hover{border-color:var(--spx)}
+  .abtn.pri{background:var(--spx);border-color:var(--spx);color:#fff}
+  .abtn.del{color:var(--red)}
+  .abtn:focus-visible,.acc input:focus-visible,.acc select:focus-visible{outline:2px solid var(--spx);outline-offset:2px}
+  .amsg{font-family:'Space Mono',monospace;font-size:11px;min-height:16px;margin-top:8px;color:var(--muted)}
+  .amsg.err{color:var(--red)}
+  .who{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+  .who b{font-family:'Space Mono',monospace}
+  .tbl{overflow-x:auto;margin-bottom:12px}
+  .tbl table{width:100%;border-collapse:collapse;font-family:'Space Mono',monospace;font-size:12px}
+  .tbl th,.tbl td{padding:8px 6px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap}
+  .tbl th{font-size:10px;color:var(--muted);font-weight:400}
+  .tbl th:first-child,.tbl td:first-child{text-align:left}
+  .tbl td .sym{color:var(--muted);font-size:10px}
+  .pos{color:var(--green)}.neg{color:var(--red)}
+  .sugg{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .sugg button{font-family:'Space Mono',monospace;font-size:11px;padding:5px 9px;border:1px solid var(--border);border-radius:4px;background:var(--surface2);cursor:pointer;color:var(--text)}
+  .sugg button.on{border-color:var(--spx);background:rgba(0,168,132,.1)}
+  .empty{font-size:13px;color:var(--muted);padding:6px 0 10px}
+</style>
+<div class="acc" id="acc-login">
+  <h2>SPX Tracker</h2>
+  <p>Riset SPX dan porto di tab ini hanya tampil setelah masuk. Belum punya akun? Isi username dan password, lalu tekan <b>Daftar</b>. Setelah itu kamu bisa membuat tracker untuk koin apa saja, dan hanya kamu yang bisa melihatnya.</p>
+  <form id="f-login" class="acc-row" autocomplete="on">
+    <label class="w1">Username<input id="a-user" name="username" autocomplete="username" maxlength="20" required></label>
+    <label class="w1">Password<input id="a-pass" name="password" type="password" autocomplete="current-password" minlength="6" required></label>
+    <button class="abtn pri" type="submit" id="b-in">Masuk</button>
+    <button class="abtn" type="button" id="b-up">Daftar</button>
+  </form>
+  <div class="amsg" id="m-login">Username 3–20 huruf kecil, angka, atau _. Password minimal 6 karakter.</div>
+</div>
+<div class="acc" id="acc-app" hidden>
+  <div class="who"><span>Masuk sebagai <b id="a-name"></b></span><button class="abtn" id="b-out" type="button">Keluar</button></div>
+  <h2>Tracker saya</h2>
+  <div class="tbl"><table><thead><tr><th>Koin</th><th>Jumlah</th><th>Harga rata-rata</th><th>Harga sekarang</th><th>Nilai</th><th>PnL</th><th></th></tr></thead><tbody id="t-body"></tbody></table></div>
+  <div class="empty" id="t-empty" hidden>Belum ada tracker. Tambahkan koin pertamamu di bawah.</div>
+  <h2 style="font-size:15px" id="f-title">Tambah tracker</h2>
+  <form id="f-add" class="acc-row">
+    <label class="w1">Cari koin<input id="c-q" placeholder="contoh: bitcoin, spx6900" autocomplete="off"></label>
+    <label class="w2">Jumlah koin<input id="c-h" type="number" step="any" min="0" required></label>
+    <label class="w2">Harga beli rata-rata<input id="c-a" type="number" step="any" min="0" required></label>
+    <label class="w3">Mata uang<select id="c-cur"><option value="idr">IDR</option><option value="usd">USD</option></select></label>
+    <button class="abtn pri" type="submit" id="b-save">Simpan</button>
+    <button class="abtn" type="button" id="b-cancel" hidden>Batal</button>
+  </form>
+  <div class="sugg" id="c-sugg"></div>
+  <div class="amsg" id="m-app">Harga dari CoinGecko, diperbarui tiap menit. Tracker SPX6900 akan membuka riset SPX di bawah dengan angka milikmu.</div>
+</div>
+<div id="research" hidden>
 
 <div class="live-bar">
   <div class="live-left">
@@ -155,8 +213,8 @@
 <div class="pos-grid">
   <div class="pos-card">
     <div class="pc-lbl">MODAL AWAL</div>
-    <div class="pc-val">Rp18,307,416</div>
-    <div class="pc-sub">1,080.93 SPX @ Rp16,937</div>
+    <div class="pc-val" id="modal-val">—</div>
+    <div class="pc-sub" id="modal-sub">—</div>
   </div>
   <div class="pos-card">
     <div class="pc-lbl">NILAI SEKARANG</div>
@@ -171,7 +229,7 @@
   </div>
   <div class="pos-card">
     <div class="pc-lbl">BREAKEVEN TARGET</div>
-    <div class="pc-val" style="color:var(--avg)">Rp16,937</div>
+    <div class="pc-val" id="be-val" style="color:var(--avg)">—</div>
     <div class="pc-sub" id="be-usd">≈ $— · butuh +—%</div>
   </div>
 </div>
@@ -246,9 +304,8 @@
 
 <script>
 // ── CONSTANTS ─────────────────────────────────────────
-const HOLDINGS = 1080.93;
-const AVG_IDR  = 16937.08;
-const MODAL    = AVG_IDR * HOLDINGS;
+// Porto tidak lagi ditulis di file publik: diisi dari tracker SPX6900 milik akun yang login (Firebase).
+let HOLDINGS = 0, AVG_IDR = 0, MODAL = 0;
 const IDR_FALLBACK = 16350;
 
 let liveUSD = null, liveIDR = null, live24h = null;
@@ -652,7 +709,7 @@ function updateUI(){
   document.getElementById('loss-bar').style.background=pnl>=0?'linear-gradient(90deg,#00a884,#00d4aa)':'linear-gradient(90deg,#e63946,#ff8fa3)';
   document.getElementById('be-usd').textContent='≈ $'+beUSD.toFixed(3)+' · butuh '+(beNeed>0?'+':'')+beNeed.toFixed(1)+'%';
   document.getElementById('be-note').innerHTML=
-    `Breakeven lo ada di <b>Rp16,937 (~$${beUSD.toFixed(3)})</b>.<br>`+
+    `Breakeven lo ada di <b>Rp${fmt(AVG_IDR)} (~$${beUSD.toFixed(3)})</b>.<br>`+
     `Dari harga sekarang Rp${fmt(idr)}, butuh <b>+${beNeed.toFixed(1)}%</b> untuk balik modal.<br>`+
     `Portfolio sekarang: <b style="color:${pnl>=0?'var(--green)':'var(--red)'}">Rp${fmt(valNow)}</b>`;
 }
@@ -744,7 +801,7 @@ function buildMainChart(){
       }},
       scales:{
         x:{ticks:{color:'#888',font:{family:'Space Mono',size:8},maxRotation:45,autoSkip:true,maxTicksLimit:12},grid:{color:'rgba(20,20,50,0.05)'}},
-        y:{type:'logarithmic',ticks:{color:'#888',font:{family:'Space Mono',size:8},callback:v=>{const n=[100,500,1000,5000,10000,16937,50000,100000,200000];return n.includes(v)?'Rp'+fmt(v):null}},grid:{color:'rgba(20,20,50,0.05)'}}
+        y:{type:'logarithmic',ticks:{color:'#888',font:{family:'Space Mono',size:8},callback:v=>{const n=[100,500,1000,5000,10000,Math.round(AVG_IDR),50000,100000,200000];return n.includes(v)?'Rp'+fmt(v):null}},grid:{color:'rgba(20,20,50,0.05)'}}
       }
     }
   });
@@ -806,7 +863,7 @@ function buildAnonCharts(){
         const pv=HOLDINGS*c.parsed.y;const pl=pv-MODAL;const plPct=(pl/MODAL*100).toFixed(0);
         return[` Rp${fmt(c.parsed.y)} (~$${usd.toFixed(2)})`,` Port: Rp${fmt(pv)} (${pl>=0?'+':''}${plPct}%)`];
       }}}},
-      scales:{x:{ticks:{color:'#888',font:{family:'Space Mono',size:8},maxRotation:45,autoSkip:true,maxTicksLimit:8},grid:{color:'rgba(20,20,50,0.05)'}},y:{type:'logarithmic',ticks:{color:'#888',font:{family:'Space Mono',size:8},callback:v=>{const n=[1000,5000,16937,50000,100000,200000];return n.includes(v)?'Rp'+fmt(v):null}},grid:{color:'rgba(20,20,50,0.05)'}}}
+      scales:{x:{ticks:{color:'#888',font:{family:'Space Mono',size:8},maxRotation:45,autoSkip:true,maxTicksLimit:8},grid:{color:'rgba(20,20,50,0.05)'}},y:{type:'logarithmic',ticks:{color:'#888',font:{family:'Space Mono',size:8},callback:v=>{const n=[1000,5000,Math.round(AVG_IDR),50000,100000,200000];return n.includes(v)?'Rp'+fmt(v):null}},grid:{color:'rgba(20,20,50,0.05)'}}}
     }
   });
 }
@@ -882,7 +939,15 @@ function setS(n,el){
 }
 
 // ── INIT ──────────────────────────────────────────────
-window.addEventListener('load',()=>{
+let researchStarted=false;
+window.startResearch=(h,avgIdr)=>{
+  HOLDINGS=h; AVG_IDR=avgIdr; MODAL=h*avgIdr;
+  document.getElementById('modal-val').textContent='Rp'+fmt(MODAL);
+  document.getElementById('modal-sub').textContent=h.toLocaleString('en-US',{maximumFractionDigits:2})+' SPX @ Rp'+fmt(AVG_IDR);
+  document.getElementById('be-val').textContent='Rp'+fmt(AVG_IDR);
+  document.getElementById('research').hidden=false;
+  if(researchStarted){ updateUI(); renderImplied(); renderProjCards(currentS); renderTargetCards(); if(mainChartInst){mainChartInst.data.datasets[6].data=LABELS.map(()=>Math.round(AVG_IDR));mainChartInst.update('none');} return; }
+  researchStarted=true;
   // Set dynamic NOW label di header chart
   document.getElementById('now-lbl-display').textContent = NOW_LABEL;
 
@@ -895,10 +960,157 @@ window.addEventListener('load',()=>{
   fetchPrice(true);
   startTimer();
   tryWs(0);
-});
+};
 
 window.addEventListener('beforeunload', ()=>{
   if(wsConn){ try{ wsConn.close(); }catch(e){} }
+});
+</script>
+</div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, getDocs, doc, setDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+// Konfigurasi web Firebase memang publik; keamanan data dijaga Firestore Security Rules (firestore.rules).
+const app = initializeApp({
+  apiKey: "AIzaSyBhaZIMZGtsvlvuHnyb0v992cDo0meC7XE",
+  authDomain: "ilik7-43ba3.firebaseapp.com",
+  projectId: "ilik7-43ba3",
+  storageBucket: "ilik7-43ba3.firebasestorage.app",
+  messagingSenderId: "1084519959733",
+  appId: "1:1084519959733:web:826a47855c4b5a0c4082fc"
+});
+const auth = getAuth(app), db = getFirestore(app);
+const $ = id => document.getElementById(id);
+const DOMAIN = "btcfundamental.invalid";           // username dipetakan ke email internal; tidak ada email yang dikirim
+const esc = v => String(v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nf = (n, d=2) => Number(n).toLocaleString("id-ID", {maximumFractionDigits: d});
+const money = (n, cur) => cur === "usd" ? "$" + nf(n, n < 1 ? 6 : 2) : "Rp" + nf(n, n < 1 ? 4 : 0);
+
+let trackers = [], prices = {}, editing = null, picked = null, priceTimer = 0;
+
+function msg(id, text, err){ const el=$(id); el.textContent=text; el.classList.toggle("err", !!err); }
+function niceErr(e){
+  const c = (e && e.code) || "";
+  if (c.includes("invalid-credential") || c.includes("wrong-password") || c.includes("user-not-found")) return "Username atau password salah.";
+  if (c.includes("email-already-in-use")) return "Username itu sudah dipakai. Coba yang lain.";
+  if (c.includes("weak-password")) return "Password minimal 6 karakter.";
+  if (c.includes("too-many-requests")) return "Terlalu banyak percobaan. Tunggu sebentar lalu coba lagi.";
+  if (c.includes("network")) return "Koneksi bermasalah. Coba lagi.";
+  return "Gagal: " + (e && e.message ? e.message : "kesalahan tidak dikenal");
+}
+function creds(){
+  const u = $("a-user").value.trim().toLowerCase(), p = $("a-pass").value;
+  if (!/^[a-z0-9_]{3,20}$/.test(u)) { msg("m-login", "Username harus 3–20 huruf kecil, angka, atau _.", true); return null; }
+  if (p.length < 6) { msg("m-login", "Password minimal 6 karakter.", true); return null; }
+  return [u + "@" + DOMAIN, p];
+}
+$("f-login").addEventListener("submit", async e => {
+  e.preventDefault(); const c = creds(); if (!c) return;
+  msg("m-login", "Masuk…");
+  try { await signInWithEmailAndPassword(auth, ...c); } catch (er) { msg("m-login", niceErr(er), true); }
+});
+$("b-up").addEventListener("click", async () => {
+  const c = creds(); if (!c) return;
+  msg("m-login", "Membuat akun…");
+  try { await createUserWithEmailAndPassword(auth, ...c); } catch (er) { msg("m-login", niceErr(er), true); }
+});
+$("b-out").addEventListener("click", () => signOut(auth));
+
+onAuthStateChanged(auth, async user => {
+  $("acc-login").hidden = !!user; $("acc-app").hidden = !user;
+  if (!user) { trackers = []; $("research").hidden = true; clearInterval(priceTimer); $("a-pass").value = ""; msg("m-login", "Username 3–20 huruf kecil, angka, atau _. Password minimal 6 karakter."); return; }
+  $("a-name").textContent = (user.email || "").split("@")[0];
+  await loadTrackers();
+  clearInterval(priceTimer); priceTimer = setInterval(refreshPrices, 60000);
+});
+
+async function loadTrackers(){
+  const u = auth.currentUser; if (!u) return;
+  try {
+    const snap = await getDocs(collection(db, "users", u.uid, "trackers"));
+    trackers = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  } catch (er) { msg("m-app", "Gagal memuat tracker: " + niceErr(er), true); trackers = []; }
+  await refreshPrices();
+}
+async function refreshPrices(){
+  const ids = [...new Set(trackers.map(t => t.coinId).concat("spx6900"))];
+  try {
+    const r = await fetch("https://api.coingecko.com/api/v3/simple/price?ids=" + encodeURIComponent(ids.join(",")) + "&vs_currencies=usd,idr");
+    if (r.ok) prices = await r.json();
+  } catch (e) { /* tampilkan harga terakhir */ }
+  render();
+}
+function render(){
+  $("t-empty").hidden = trackers.length > 0;
+  $("t-body").innerHTML = trackers.map(t => {
+    const p = prices[t.coinId] && prices[t.coinId][t.currency];
+    const val = p != null ? t.holdings * p : null, cost = t.holdings * t.avgCost;
+    const pnl = val != null && cost > 0 ? (val - cost) / cost * 100 : null;
+    return `<tr><td>${esc(t.name)} <span class="sym">${esc(t.symbol.toUpperCase())}</span></td>
+      <td>${nf(t.holdings, 6)}</td><td>${money(t.avgCost, t.currency)}</td>
+      <td>${p != null ? money(p, t.currency) : "—"}</td><td>${val != null ? money(val, t.currency) : "—"}</td>
+      <td class="${pnl == null ? "" : pnl >= 0 ? "pos" : "neg"}">${pnl == null ? "—" : (pnl >= 0 ? "+" : "") + pnl.toFixed(2) + "%"}</td>
+      <td><button class="abtn" data-ed="${esc(t.id)}" type="button">Ubah</button> <button class="abtn del" data-del="${esc(t.id)}" type="button">Hapus</button></td></tr>`;
+  }).join("");
+  // Riset SPX memakai tracker SPX6900 milik akun ini
+  const spx = trackers.find(t => t.coinId === "spx6900" && t.holdings > 0);
+  if (spx && typeof window.startResearch === "function") {
+    let avgIdr = spx.avgCost;
+    if (spx.currency === "usd") { const q = prices.spx6900; avgIdr = q && q.usd ? spx.avgCost * q.idr / q.usd : spx.avgCost * 16350; }
+    window.startResearch(spx.holdings, avgIdr);
+  } else { $("research").hidden = true; }
+}
+$("t-body").addEventListener("click", async e => {
+  const ed = e.target.closest("[data-ed]"), del = e.target.closest("[data-del]");
+  if (ed) {
+    const t = trackers.find(x => x.id === ed.dataset.ed); if (!t) return;
+    editing = t.id; picked = { id: t.coinId, symbol: t.symbol, name: t.name };
+    $("c-q").value = t.name; $("c-h").value = t.holdings; $("c-a").value = t.avgCost; $("c-cur").value = t.currency;
+    $("f-title").textContent = "Ubah tracker " + t.name; $("b-cancel").hidden = false; $("c-sugg").innerHTML = "";
+    $("c-h").focus();
+  }
+  if (del) {
+    if (del.dataset.sure !== "1") { del.dataset.sure = "1"; del.textContent = "Yakin?"; setTimeout(() => { del.dataset.sure = ""; del.textContent = "Hapus"; }, 3000); return; }
+    try { await deleteDoc(doc(db, "users", auth.currentUser.uid, "trackers", del.dataset.del)); msg("m-app", "Tracker dihapus."); await loadTrackers(); }
+    catch (er) { msg("m-app", niceErr(er), true); }
+  }
+});
+function resetForm(){ editing = null; picked = null; $("f-add").reset(); $("c-sugg").innerHTML = ""; $("f-title").textContent = "Tambah tracker"; $("b-cancel").hidden = true; }
+$("b-cancel").addEventListener("click", resetForm);
+
+let qTimer = 0;
+$("c-q").addEventListener("input", () => {
+  picked = null; clearTimeout(qTimer);
+  const q = $("c-q").value.trim(); if (q.length < 2) { $("c-sugg").innerHTML = ""; return; }
+  qTimer = setTimeout(async () => {
+    try {
+      const r = await fetch("https://api.coingecko.com/api/v3/search?query=" + encodeURIComponent(q));
+      const d = await r.json();
+      const list = (d.coins || []).slice(0, 8);
+      $("c-sugg").innerHTML = list.length ? list.map(c => `<button type="button" data-id="${esc(c.id)}" data-sym="${esc(c.symbol)}" data-name="${esc(c.name)}">${esc(c.name)} · ${esc(String(c.symbol).toUpperCase())}</button>`).join("") : '<span class="amsg">Koin tidak ditemukan.</span>';
+    } catch (e) { $("c-sugg").innerHTML = '<span class="amsg err">Pencarian gagal. Coba lagi.</span>'; }
+  }, 350);
+});
+$("c-sugg").addEventListener("click", e => {
+  const b = e.target.closest("button[data-id]"); if (!b) return;
+  picked = { id: b.dataset.id, symbol: b.dataset.sym, name: b.dataset.name };
+  [...$("c-sugg").children].forEach(x => x.classList.toggle("on", x === b));
+  $("c-q").value = b.dataset.name;
+});
+$("f-add").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!picked) { msg("m-app", "Pilih koin dari hasil pencarian dulu.", true); return; }
+  const h = parseFloat($("c-h").value), a = parseFloat($("c-a").value);
+  if (!(h >= 0) || !(a >= 0)) { msg("m-app", "Jumlah dan harga harus angka 0 atau lebih.", true); return; }
+  const data = { coinId: picked.id.slice(0, 80), symbol: picked.symbol.slice(0, 20), name: picked.name.slice(0, 80), holdings: h, avgCost: a, currency: $("c-cur").value };
+  const id = editing || (data.coinId + "-" + Date.now().toString(36));
+  try {
+    await setDoc(doc(db, "users", auth.currentUser.uid, "trackers", id), data);
+    msg("m-app", editing ? "Tracker diperbarui." : "Tracker ditambahkan.");
+    resetForm(); await loadTrackers();
+  } catch (er) { msg("m-app", niceErr(er), true); }
 });
 </script>
 </body>

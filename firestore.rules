@@ -1,0 +1,21 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Setiap akun hanya bisa membaca & menulis trackernya sendiri.
+    match /users/{uid}/trackers/{trackerId} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['coinId','symbol','name','holdings','avgCost','currency'])
+        && request.resource.data.coinId is string && request.resource.data.coinId.size() <= 80
+        && request.resource.data.symbol is string && request.resource.data.symbol.size() <= 20
+        && request.resource.data.name is string && request.resource.data.name.size() <= 80
+        && request.resource.data.holdings is number && request.resource.data.holdings >= 0
+        && request.resource.data.avgCost is number && request.resource.data.avgCost >= 0
+        && request.resource.data.currency in ['idr', 'usd'];
+    }
+    // Selain itu, semua ditolak.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
