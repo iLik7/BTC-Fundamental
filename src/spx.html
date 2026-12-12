@@ -157,7 +157,7 @@
     <button class="abtn" type="button" id="b-cancel" hidden>Batal</button>
   </form>
   <div class="sugg" id="c-sugg"></div>
-  <div class="amsg" id="m-app">Harga dari CoinGecko, diperbarui tiap menit. Tracker SPX6900 akan membuka riset SPX di bawah dengan angka milikmu.</div>
+  <div class="amsg" id="m-app">Harga diperbarui tiap menit. Tracker SPX6900 akan membuka riset SPX di bawah dengan angka milikmu.</div>
 </div>
 <div id="research" hidden>
 
@@ -176,13 +176,12 @@
   <div class="refresh-info">
     <div class="countdown" id="countdown">sync in 60s</div>
     <button class="refresh-btn" onclick="fetchPrice(true)">↻ sync now</button>
-    <button class="refresh-btn" onclick="document.getElementById('debug-box').classList.toggle('on')">ⓘ diag</button>
     <div class="ws-status" id="ws-status">● connecting...</div>
     <div style="font-family:'Space Mono',monospace;font-size:9px;color:var(--muted);margin-top:2px" id="last-update">—</div>
   </div>
 </div>
 
-<div class="err-banner" id="err-banner">⚠ Gagal fetch — menampilkan data terakhir</div>
+<div class="err-banner" id="err-banner">⚠ Harga belum ter-update — menampilkan data terakhir</div>
 
 <div class="debug-box" id="debug-box">
   <div>source: <b id="dbg-src">—</b></div>
@@ -590,9 +589,9 @@ const WS_SOURCES = [
 
 function setWsStatus(state, text){
   const el = document.getElementById('ws-status');
-  if(state==='live'){ el.textContent='● live ws · '+(text||''); el.className='ws-status ws-live'; DBG.wsState='live:'+(text||''); }
-  else if(state==='warn'){ el.textContent='● '+(text||'retry'); el.className='ws-status ws-warn'; DBG.wsState='warn'; }
-  else if(state==='dead'){ el.textContent='● ws offline — pakai polling'; el.className='ws-status ws-dead'; DBG.wsState='dead'; }
+  if(state==='live'){ el.textContent='● live'; el.className='ws-status ws-live'; DBG.wsState='live:'+(text||''); }
+  else if(state==='warn'){ el.textContent='● menyambung ulang...'; el.className='ws-status ws-warn'; DBG.wsState='warn'; }
+  else if(state==='dead'){ el.textContent='● auto-sync'; el.className='ws-status ws-dead'; DBG.wsState='dead'; }
   else { el.textContent='● connecting...'; el.className='ws-status'; DBG.wsState='connecting'; }
 }
 
@@ -603,7 +602,7 @@ function tryWs(idx){
     countdown=10;
     timer = setInterval(()=>{
       countdown--;
-      document.getElementById('countdown').textContent='poll in '+countdown+'s';
+      document.getElementById('countdown').textContent='sync in '+countdown+'s';
       if(countdown<=0){countdown=10;fetchPrice(false);}
     },1000);
     return;
@@ -998,7 +997,7 @@ function niceErr(e){
   if (c.includes("weak-password")) return "Password minimal 6 karakter.";
   if (c.includes("too-many-requests")) return "Terlalu banyak percobaan. Tunggu sebentar lalu coba lagi.";
   if (c.includes("network")) return "Koneksi bermasalah. Coba lagi.";
-  return "Gagal: " + (e && e.message ? e.message : "kesalahan tidak dikenal");
+  return "Terjadi kesalahan. Coba lagi.";
 }
 function creds(){
   const u = $("a-user").value.trim().toLowerCase(), p = $("a-pass").value;

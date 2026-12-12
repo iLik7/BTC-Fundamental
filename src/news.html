@@ -103,7 +103,7 @@ input[type=search]:focus{outline:none;border-color:var(--gold2)}
   <div class="chips" id="chips"></div>
   <div class="list" id="list"><div class="empty">memuat berita…</div></div>
   <button class="more" id="more" style="display:none">tampilkan lebih banyak</button>
-  <div class="foot">Diperbarui otomatis tiap ±20 menit dari RSS (GitHub Action). Harga dari CoinGecko. Label PENTING = kata kunci peristiwa besar (hack, ETF, SEC, Fed, listing, dll) atau dibahas ≥3 media. Sentimen bull/bear dihitung otomatis dari kata kunci judul, jadi anggap sebagai petunjuk kasar. Bukan saran finansial.</div>
+  <div class="foot">Diperbarui otomatis tiap ±20 menit. Label PENTING = kata kunci peristiwa besar (hack, ETF, SEC, Fed, listing, dll) atau dibahas ≥3 media. Sentimen bull/bear dihitung otomatis dari kata kunci judul, jadi anggap sebagai petunjuk kasar. Bukan saran finansial.</div>
 </main>
 <aside class="side">
   <section>
@@ -157,7 +157,7 @@ function filtered(){
 function render(){
   if(!D)return;
   const a=filtered(), L=$('#list');
-  if(!a.length){L.innerHTML=`<div class="empty">${D.items.length?'Ga ada berita yang cocok sama filter ini.':'Belum ada data. Feed pertama muncul setelah GitHub Action jalan.'}</div>`;$('#more').style.display='none';return}
+  if(!a.length){L.innerHTML=`<div class="empty">${D.items.length?'Ga ada berita yang cocok sama filter ini.':'Belum ada berita. Coba refresh sebentar lagi.'}</div>`;$('#more').style.display='none';return}
   L.innerHTML=a.slice(0,limit).map(i=>`<div class="it${i.ts>lastSeen&&lastSeen?' new':''}${i.im?' im':''}">
     <div class="tm"><b>${ago(i.ts)}</b>${clock(i.ts)}</div>
     <div><a class="ttl" href="${esc(safeUrl(i.u))}" target="_blank" rel="noopener noreferrer">${esc(i.t)}</a>
@@ -211,7 +211,7 @@ async function load(force){
     D=await r.json();
     trend();render();side();stamp();
   }catch(e){
-    if(!D)$('#list').innerHTML=`<div class="empty">Gagal ambil data berita (${esc(e.message)}).<br>Kalau baru dipasang, tunggu GitHub Action "News feed" jalan dulu.</div>`;
+    if(!D)$('#list').innerHTML=`<div class="empty">Berita belum bisa dimuat. Coba refresh sebentar lagi.</div>`;
     $('#dot').classList.add('stale');
   }
 }

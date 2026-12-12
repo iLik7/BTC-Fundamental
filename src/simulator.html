@@ -52,7 +52,7 @@ canvas{max-width:100%}
 </style></head><body><div class="w">
 <div class="eb">BTC · Halving 500-Day Rule</div>
 <h1>Simulator <em>expected gain</em></h1>
-<div class="sub">Beli T-500 · jual T+500 · jendela ±1000 hari · Monte Carlo 20.000 skenario berbasis peluruhan rasio exit ÷ ATH siklus lalu · jalan offline, tanpa API</div>
+<div class="sub">Beli T-500 · jual T+500 · jendela ±1000 hari · Monte Carlo 20.000 skenario berbasis peluruhan rasio exit ÷ ATH siklus lalu</div>
 
 <figure style="margin:0 0 1.6rem;border:1px solid var(--b);border-radius:4px;overflow:hidden;box-shadow:var(--sh);background:#000">
  <img src="assets/btc-halving-cycle-500days.jpg" alt="Bitcoin halving cycle: beli 500 hari sebelum tiap halving, jual 500 hari sesudahnya (market cap BTC, candle mingguan, skala log, 2015 sampai proyeksi 2031)" loading="lazy" style="display:block;width:100%;max-width:100%;height:auto">
@@ -220,7 +220,7 @@ document.querySelectorAll('.btn[data-e]').forEach(b=>b.addEventListener('click',
 $('live').addEventListener('click',async()=>{$('msg').textContent='Mengambil harga…';
   try{const c=new AbortController();setTimeout(()=>c.abort(),8000);const r=await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd',{signal:c.signal});if(!r.ok)throw new Error('HTTP '+r.status);
     const p=(await r.json()).bitcoin.usd;$('entry').value=Math.min(100000,Math.max(35000,Math.round(p/500)*500));$('msg').textContent='Harga live: $'+Math.round(p).toLocaleString('en-US');run();}
-  catch(e){$('msg').textContent='Gagal ambil harga ('+e.message+'). Isi manual pakai slider. Kalau buka di preview Claude, download dan buka di Chrome.';}});
+  catch(e){$('msg').textContent='Harga live belum bisa dimuat. Isi manual pakai slider atau coba lagi.';}});
 run();
 </script>
 <script>
